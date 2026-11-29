@@ -10,7 +10,7 @@
   const guestsTxt = p => p.min === p.max ? `${p.min} guests` : `${p.min}–${p.max} guests`;
 
   /* Render controls */
-  $("#pkgOptions").innerHTML = PACKAGES.map(p => `<label class="opt" data-id="${p.id}"><input type="radio" name="pkg" value="${p.id}"><img src="${p.img}.webp" alt=""><span><b>${p.name}</b><small>${guestsTxt(p)} · ${p.hours} hrs</small></span><span class="p">${money(p.base)}</span></label>`).join("");
+  $("#pkgOptions").innerHTML = PACKAGES.map(p => `<label class="opt" data-id="${p.id}"><input type="radio" name="pkg" value="${p.id}"><img src="${p.img}.webp" alt=""><span><b>${p.name}</b><small>${guestsTxt(p)} · ${p.hours} hrs${p.tag === "Coming soon" ? " · coming soon" : ""}</small></span><span class="p">${money(p.base)}</span></label>`).join("");
   $("#pkgOptions").addEventListener("change", e => { if (e.target.name === "pkg") selectPackage(e.target.value); });
   $("#place").insertAdjacentHTML("beforeend", PLACES.map(g => `<optgroup label="${g.group}">${g.items.map(i => `<option>${i}</option>`).join("")}</optgroup>`).join(""));
   $("#place").addEventListener("change", e => selectPlace(e.target.value));

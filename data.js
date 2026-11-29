@@ -135,6 +135,32 @@ window.SITE = {
     "Serving boards and a cake stand",
     "Celebration sign"
    ]
+  },
+  {
+   "id": "grand",
+   "name": "The Grand Gathering",
+   "base": 4595,
+   "min": 13,
+   "max": 20,
+   "extraGuest": 225,
+   "hours": 4,
+   "img": "corporate",
+   "tag": "Coming soon",
+   "sub": "A long, generous table for thirteen to twenty guests.",
+   "linen": [
+    "Table runner",
+    "Tablecloth",
+    "Both"
+   ],
+   "plus": "Everything in the Pretty Party, plus",
+   "optional": "Coming soon: we're taking enquiries now. Optional extra: a styled catering table for your food, drinks and cake (quoted separately).",
+   "includes": [
+    "Three to four low tables, styled as one long table",
+    "Rugs and cushions for every guest",
+    "Fresh florals along the full table",
+    "Extra serving boards",
+    "A parasol, where conditions allow"
+   ]
   }
  ],
  "EXTRAS": [
@@ -146,7 +172,8 @@ window.SITE = {
    "note": "Fresh blooms on your table",
    "includedIn": [
     "luxe",
-    "party"
+    "party",
+    "grand"
    ]
   },
   {
@@ -170,7 +197,8 @@ window.SITE = {
    "note": "Fringed shade umbrella, where conditions allow",
    "includedIn": [
     "luxe",
-    "party"
+    "party",
+    "grand"
    ]
   },
   {
@@ -186,9 +214,10 @@ window.SITE = {
    "name": "Catering table",
    "quote": true,
    "onlyFor": [
-    "party"
+    "party",
+    "grand"
    ],
-   "note": "An extra styled table for your catering, drinks and cake. Pretty Party only."
+   "note": "An extra styled table for your catering, drinks and cake. Pretty Party and Grand Gathering only."
   },
   {
    "id": "cake",
