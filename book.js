@@ -137,6 +137,7 @@
     let from = false;
     lines.push({label:`${p.name} · ${state.guests} guests`, amt: priceFor(p, state.guests)});
     if ($("#occasion").value === "Proposal") lines.push({label:"Marry Me sign", amt:0, incl:true});
+    if ((SITE.SOUTH || []).includes(state.place)) lines.push({label:"Travel (southern suburbs & city)", amt: CONFIG.southTravelFee});
     if (state.extraTime) lines.push({label:`Extra time (${timeLabel(state.extraTime).slice(1)})`, amt: timeCost(state.extraTime)});
     EXTRAS.forEach(x => {
       if (!state.extras.has(x.id) || (x.includedIn && x.includedIn.includes(p.id))) return;

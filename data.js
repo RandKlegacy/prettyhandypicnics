@@ -27,7 +27,8 @@ window.SITE = {
   "blockedDates": [],
   "closedWeekdays": [],
   "securityDeposit": 500,
-  "rentalDeposit": 500
+  "rentalDeposit": 500,
+  "southTravelFee": 200
  },
  "PACKAGES": [
   {
@@ -112,10 +113,10 @@ window.SITE = {
   {
    "id": "party",
    "name": "The Pretty Party",
-   "base": 2395,
+   "base": 2795,
    "min": 6,
    "max": 12,
-   "extraGuest": 200,
+   "extraGuest": 250,
    "hours": 4,
    "img": "party",
    "tag": "For groups",
@@ -140,7 +141,7 @@ window.SITE = {
   {
    "id": "flowers",
    "name": "Fresh flowers",
-   "price": 120,
+   "price": 250,
    "from": true,
    "note": "Fresh blooms on your table",
    "includedIn": [
@@ -312,6 +313,11 @@ window.SITE = {
   "My home or private garden",
   "A venue or wine farm",
   "Somewhere else"
+ ],
+ "SOUTH": [
+  "Arderne Gardens (Claremont)",
+  "Wynberg Park (Wynberg)",
+  "The Company's Garden (City Centre)"
  ],
  "RENTALS": [
   {
