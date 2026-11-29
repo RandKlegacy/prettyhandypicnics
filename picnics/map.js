@@ -1,13 +1,13 @@
-/* Locations map (Leaflet + CARTO light tiles) */
+/* Locations map (Leaflet + OpenStreetMap tiles, softened to grey in style.css) */
 (function(){
   const el = document.getElementById("map");
   if (!el) return;
   if (!window.L) { el.innerHTML = '<p class="map-fallback">The map couldn\'t load. All our locations are listed below.</p>'; return; }
   const map = L.map(el, {scrollWheelZoom: false});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19, subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   const pts = [];
   (window.PINS || []).forEach(p => {
