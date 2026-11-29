@@ -20,7 +20,8 @@
   $("#occasion").addEventListener("change", () => update());
   const sw = t => t.colors.map(c => `<em style="background:${c}"></em>`).join("");
   $("#themeChips").innerHTML = THEMES.map(t => `<button type="button" class="chip" data-theme="${t.id}"><span class="sw">${sw(t)}</span>${t.id}</button>`).join("") + `<button type="button" class="chip" data-theme="Help me choose">Help me choose</button>`;
-  $("#glassChips").innerHTML = GLASSES.map(g => `<button type="button" class="chip" data-glass="${g}">${g}</button>`).join("");
+  const ART = window.PicnicArt;
+  $("#glassChips").innerHTML = GLASSES.map(g => ART ? `<button type="button" class="chip vis" data-glass="${g}">${ART.glassIcon(g)}<span>${g}</span></button>` : `<button type="button" class="chip" data-glass="${g}">${g}</button>`).join("");
   $("#timeChips").innerHTML = CONFIG.startTimes.map(t => `<button type="button" class="chip" data-time="${t}">${t}</button>`).join("");
 
   document.addEventListener("click", e => {
@@ -57,7 +58,7 @@
     const p = pkg();
     state.guests = Math.min(p.max, Math.max(p.min, state.guests));
     EXTRAS.forEach(x => { if ((x.includedIn && x.includedIn.includes(id)) || (x.onlyFor && !x.onlyFor.includes(id))) state.extras.delete(x.id); });
-    $("#linenChips").innerHTML = p.linen.map(l => `<button type="button" class="chip" data-linen="${l}">${l}</button>`).join("");
+    $("#linenChips").innerHTML = p.linen.map(l => ART ? `<button type="button" class="chip vis" data-linen="${l}">${ART.linenIcon(l)}<span>${l === "Both" ? "Runner & tablecloth" : l}</span></button>` : `<button type="button" class="chip" data-linen="${l}">${l}</button>`).join("");
     if (!p.linen.includes(state.linen)) state.linen = p.linen[0];
     $("#linenHint").textContent = id === "handy" ? "The Handy Picnic includes a runner or a tablecloth." : "Want a particular tablecloth colour or style? Add it below.";
     update();

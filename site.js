@@ -5,9 +5,36 @@
   document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());
   const lb = document.getElementById("lightbox"), ms = document.getElementById("masonry");
   if (lb && ms) {
-    ms.addEventListener("click", e => { const btn = e.target.closest("button"); if (!btn) return; const i = btn.querySelector("img"); document.getElementById("lbImg").src = i.src; document.getElementById("lbImg").alt = i.alt; lb.classList.add("open"); });
-    lb.addEventListener("click", () => lb.classList.remove("open"));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+    /* Swipe, arrow buttons and arrow keys move between photos */
+    const imgs = [...ms.querySelectorAll("button img")], big = document.getElementById("lbImg"), count = document.getElementById("lbCount");
+    let cur = 0;
+    const show = n => {
+      cur = (n + imgs.length) % imgs.length;
+      big.classList.remove("in"); void big.offsetWidth;
+      big.src = imgs[cur].src; big.alt = imgs[cur].alt; big.classList.add("in");
+      if (count) count.textContent = `${cur + 1} / ${imgs.length}`;
+    };
+    const close = () => lb.classList.remove("open");
+    ms.addEventListener("click", e => { const btn = e.target.closest("button"); if (!btn) return; show(imgs.indexOf(btn.querySelector("img"))); lb.classList.add("open"); });
+    lb.addEventListener("click", e => {
+      if (e.target.closest(".lb-prev")) return show(cur - 1);
+      if (e.target.closest(".lb-next")) return show(cur + 1);
+      if (e.target === big) return;
+      close();
+    });
+    let sx = 0, sy = 0;
+    lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+    lb.addEventListener("touchend", e => {
+      if (e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") show(cur + 1);
+      else if (e.key === "ArrowLeft") show(cur - 1);
+    });
   }
 })();
 window.U = {

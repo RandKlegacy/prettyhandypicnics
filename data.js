@@ -218,6 +218,44 @@ window.SITE = {
    "note": "Canvas, easel, paints and brushes per guest. Price depends on canvas size."
   },
   {
+   "id": "petals",
+   "name": "Rose petal scatter",
+   "price": 150,
+   "note": "Rose petals scattered over your rug and table"
+  },
+  {
+   "id": "speaker",
+   "name": "Bluetooth speaker",
+   "price": 100,
+   "note": "Play your own playlist"
+  },
+  {
+   "id": "icebucket",
+   "name": "Champagne ice bucket",
+   "price": 100,
+   "note": "A silver champagne bucket filled with ice. Bring your own bubbly."
+  },
+  {
+   "id": "throws",
+   "name": "Cosy throw blankets",
+   "price": 40,
+   "perPerson": true,
+   "note": "One per guest, for cooler evenings"
+  },
+  {
+   "id": "games",
+   "name": "Card & board games",
+   "price": 50,
+   "note": "Ask what we have and we'll pack your favourites"
+  },
+  {
+   "id": "placecards",
+   "name": "Name place cards",
+   "price": 15,
+   "perPerson": true,
+   "note": "A handwritten name card at each setting"
+  },
+  {
    "id": "cateringtable",
    "name": "Catering table",
    "quote": true,
@@ -226,6 +264,16 @@ window.SITE = {
     "grand"
    ],
    "note": "An extra styled table for your catering, drinks and cake. Pretty Party and Grand Gathering only."
+  },
+  {
+   "id": "cakestand",
+   "name": "Cake stand",
+   "quote": true,
+   "note": "A pretty stand to display your cake or treats",
+   "includedIn": [
+    "party",
+    "grand"
+   ]
   },
   {
    "id": "cake",
