@@ -2,7 +2,7 @@
 window.SITE = {
  "CONFIG": {
   "brand": "Pretty Handy Picnics",
-  "whatsappNumber": "27615203741",
+  "whatsappNumber": "27768807607",
   "email": "prettyhandypicnics@gmail.com",
   "minNoticeHours": 24,
   "maxAdvanceDays": 180,
