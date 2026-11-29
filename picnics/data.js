@@ -36,6 +36,10 @@ window.SITE = {
   "closedWeekdays": [],
   "securityDeposit": 500,
   "rentalDeposit": 500,
+  "rentalHours": 6,
+  "rentalLateFee": 100,
+  "rentalCollectTimes": ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+  "rentalFullDayReturn": "10:00",
   "southTravelFee": 200
  },
  "PACKAGES": [
@@ -432,7 +436,8 @@ window.SITE = {
   {
    "id": "table",
    "name": "Low picnic table",
-   "price": 300
+   "price": 400,
+   "fullDay": 600
   },
   {
    "id": "rug",

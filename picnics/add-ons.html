@@ -27,14 +27,13 @@
 
 <section class="sec bg-paper" id="rentals" style="margin-top:90px">
   <div class="wrap">
-    <div class="center" style="margin-bottom:56px"><span class="label">Rentals</span><h2>Prefer to style it <em class="i">yourself?</em></h2><p class="lead" style="margin-top:18px">Rent our tables, rugs, cushions and tableware for your own setup. Choose what you need and send us your request.</p></div>
+    <div class="center" style="margin-bottom:56px"><span class="label">Rentals</span><h2>Prefer to style it <em class="i">yourself?</em></h2><p class="lead" style="margin-top:18px">Rent our tables, rugs, cushions and tableware for your own setup. Rentals are for 6 hours from collection, or a full day if you need them for the evening.</p></div>
     <form class="builder" id="rentForm" novalidate>
       <div>
         <div id="rentItems"></div>
-        <div class="row2">
-          <label class="field" id="r-date"><span>Rental date</span><input type="date" id="rDate"><span class="msg">Please choose a date.</span></label>
-          <div class="field"><span>Number of days</span><div class="stepper" style="width:max-content;background:#fff"><button type="button" id="rDaysDown" aria-label="Fewer days">−</button><output id="rDaysOut">1 day</output><button type="button" id="rDaysUp" aria-label="More days">+</button></div></div>
-        </div>
+        <div class="field" style="margin-top:20px"><span>Rental length</span><div class="chips" id="rLength"><button type="button" class="chip sel" data-v="short">6 hours</button><button type="button" class="chip" data-v="full">Full day (back next morning)</button></div><p class="hint" id="rLengthHint"></p></div>
+        <label class="field" id="r-date" style="margin-top:20px"><span>Rental date</span><input type="date" id="rDate"><span class="msg">Please choose a date.</span></label>
+        <div class="field" id="r-time" style="margin-top:20px"><span>Collection time</span><div class="chips" id="rTimes"></div><span class="msg">Please choose a collection time.</span><p class="hint" id="rReturnHint"></p></div>
         <div class="field" style="margin-top:20px"><span>Collection</span><div class="chips" id="rCollect"><button type="button" class="chip sel" data-v="I'll collect">I'll collect</button><button type="button" class="chip" data-v="Please deliver (fee quoted)">Please deliver (fee quoted)</button></div></div>
         <div class="row2">
           <label class="field" id="r-name"><span>Your name</span><input id="rName" autocomplete="name"><span class="msg">Please add your name.</span></label>

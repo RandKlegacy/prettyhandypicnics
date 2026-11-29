@@ -1,19 +1,39 @@
 (function(){
   const {$, $$, money, iso, addDays, fmtDate, val, wa, markErrors} = U, C = SITE.CONFIG, R = SITE.RENTALS;
-  const rent = {qty:{}, days:1, collect:"I'll collect"};
-  $("#rentItems").innerHTML = R.map(r => `<div class="srow"><div><b>${r.name}</b><small>${r.note ? r.note + " · " : ""}${money(r.price)} per day</small></div>
+  const HOURS = C.rentalHours || 6, LATE = C.rentalLateFee || 100, BACK = C.rentalFullDayReturn || "10:00";
+  const TIMES = C.rentalCollectTimes || ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
+  const rent = {qty:{}, length:"short", time:"", collect:"I'll collect"};
+  const full = () => rent.length === "full";
+  const priceOf = r => full() ? (r.fullDay || r.price) : r.price;
+  const addH = (t, h) => { const [a, b] = t.split(":").map(Number); return `${String((a + h) % 24).padStart(2, "0")}:${String(b).padStart(2, "0")}`; };
+  const latestShort = addH("20:00", -HOURS);
+  const timeOK = t => full() || t <= latestShort;
+  const returnBy = () => !rent.time ? "" : full() ? `${BACK} the next morning` : `${addH(rent.time, HOURS)} the same day`;
+
+  const renderItems = () => $("#rentItems").innerHTML = R.map(r => `<div class="srow"><div><b>${r.name}</b><small>${r.note ? r.note + " · " : ""}${r.fullDay ? `${money(r.price)} for ${HOURS} hours · ${money(r.fullDay)} full day` : `${money(r.price)} for ${HOURS} hours or a full day`}</small></div>
     <div class="stepper" style="background:#fff"><button type="button" data-r="${r.id}" data-d="-1" aria-label="Remove one">−</button><output id="rq-${r.id}">0</output><button type="button" data-r="${r.id}" data-d="1" aria-label="Add one">+</button></div></div>`).join("");
+  renderItems();
+  $("#rTimes").innerHTML = TIMES.map(t => `<button type="button" class="chip" data-t="${t}">${t}</button>`).join("");
+
   $("#rentItems").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rent.qty[b.dataset.r] = Math.max(0, Math.min(20, (rent.qty[b.dataset.r]||0) + Number(b.dataset.d))); upd(); });
-  $("#rDaysDown").onclick = () => { rent.days = Math.max(1, rent.days-1); upd(); };
-  $("#rDaysUp").onclick = () => { rent.days = Math.min(7, rent.days+1); upd(); };
+  $("#rLength").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; rent.length = c.dataset.v; if (rent.time && !timeOK(rent.time)) rent.time = ""; upd(); });
+  $("#rTimes").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c || c.hidden) return; rent.time = c.dataset.t; $("#r-time").classList.remove("err"); upd(); });
   $("#rCollect").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; rent.collect = c.dataset.v; $$("#rCollect .chip").forEach(x => x.classList.toggle("sel", x === c)); });
   const rDate = $("#rDate"); rDate.min = iso(addDays(1)); rDate.max = iso(addDays(C.maxAdvanceDays));
-  const calc = () => { const items = R.filter(r => rent.qty[r.id]).map(r => ({label:`${rent.qty[r.id]} × ${r.name}`, amt:r.price*rent.qty[r.id]*rent.days})); return {items, total: items.reduce((s,i) => s+i.amt, 0)}; };
+  rDate.addEventListener("input", () => $("#r-date").classList.remove("err"));
+  const calc = () => { const items = R.filter(r => rent.qty[r.id]).map(r => ({label:`${rent.qty[r.id]} × ${r.name}`, amt:priceOf(r)*rent.qty[r.id]})); return {items, total: items.reduce((s,i) => s+i.amt, 0)}; };
   function upd(){
     R.forEach(r => $("#rq-"+r.id).textContent = rent.qty[r.id]||0);
-    $("#rDaysOut").textContent = rent.days + (rent.days > 1 ? " days" : " day");
+    $$("#rLength .chip").forEach(c => c.classList.toggle("sel", c.dataset.v === rent.length));
+    $$("#rTimes .chip").forEach(c => { c.hidden = !timeOK(c.dataset.t); c.classList.toggle("sel", c.dataset.t === rent.time); });
+    $("#rLengthHint").innerHTML = full()
+      ? `Collect any time and bring everything back by <b>${BACK} the next morning</b>. Perfect for evening and sunset picnics.`
+      : `Everything comes back within <b>${HOURS} hours</b> of collection: time to set up, enjoy your picnic and pack up. Planning an evening picnic? Choose <b>Full day</b>.`;
+    $("#rReturnHint").innerHTML = rent.time
+      ? `Please return everything by <b>${returnBy()}</b>. Late returns are ${money(LATE)} per hour.`
+      : (full() ? "" : `Latest collection for a ${HOURS}-hour rental is ${latestShort}.`);
     const c = calc();
-    $("#rentLines").innerHTML = c.items.length ? c.items.map(i => `<li><span>${i.label}</span><span>${money(i.amt)}</span></li>`).join("") + (rent.days > 1 ? `<li class="q"><span>For ${rent.days} days</span><span></span></li>` : "") : `<li class="q"><span>Nothing added yet</span><span></span></li>`;
+    $("#rentLines").innerHTML = c.items.length ? c.items.map(i => `<li><span>${i.label}</span><span>${money(i.amt)}</span></li>`).join("") + `<li class="q"><span>${full() ? "Full day, back next morning" : HOURS + "-hour rental"}</span><span></span></li>` : `<li class="q"><span>Nothing added yet</span><span></span></li>`;
     $("#rentTotal").textContent = money(c.total);
     $("#rentDeposit").textContent = money(C.rentalDeposit);
     $("#rentMsg").textContent = c.items.length ? "We'll confirm availability and send your invoice." : "Add at least one item to send a request.";
@@ -24,9 +44,10 @@
     e.preventDefault();
     const c = calc();
     if (!c.items.length) { $("#rentMsg").style.color = "#B03A2E"; return; }
-    if (!markErrors([["r-date", !!rDate.value], ["r-name", !!val("rName")], ["r-phone", val("rPhone").replace(/\D/g,"").length >= 9]])) return;
+    if (!markErrors([["r-date", !!rDate.value], ["r-time", !!rent.time], ["r-name", !!val("rName")], ["r-phone", val("rPhone").replace(/\D/g,"").length >= 9]])) return;
     const msg = [`Hi ${C.brand}! I'd like to rent some pieces 🧺`, ``, ...c.items.map(i => `• ${i.label}: ${money(i.amt)}`), ``,
-      `*Date:* ${fmtDate(rDate.value)} (${rent.days} day${rent.days > 1 ? "s" : ""})`, `*Collection:* ${rent.collect}`,
+      `*Rental:* ${full() ? "Full day (back next morning)" : HOURS + " hours"}`,
+      `*Date:* ${fmtDate(rDate.value)}`, `*Collection time:* ${rent.time}`, `*Return by:* ${returnBy()}`, `*Collection:* ${rent.collect}`,
       `*Rental total:* ${money(c.total)} (+ ${money(C.rentalDeposit)} refundable deposit)`, ``,
       `*Name:* ${val("rName")}`, `*Phone:* ${val("rPhone")}`, val("rNotes") ? `*Notes:* ${val("rNotes")}` : null].filter(x => x !== null).join("\n");
     const url = wa(msg), w = window.open(url, "_blank");
