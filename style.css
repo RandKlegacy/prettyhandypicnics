@@ -331,3 +331,16 @@ details p{color:var(--muted);margin:12px 0 0}
 .cal-grid button:disabled{background:none;border-color:transparent;color:#C5C9BE;cursor:not-allowed;text-decoration:line-through}
 .cal-grid button.sel{background:var(--olive-d);border-color:var(--olive-d);color:#fff}
 .chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+/* locations map */
+.map{height:520px;width:100%;background:var(--sage-l);border:1px solid var(--line);z-index:0}
+.map-fallback{padding:40px;text-align:center;color:var(--muted)}
+.map-key{display:flex;gap:26px;justify-content:center;margin-top:16px;font-size:.82rem;color:var(--muted)}
+.map-key span{display:flex;align-items:center;gap:8px}
+.map-key i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.leaflet-popup-content-wrapper{border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.leaflet-popup-content{margin:16px 18px;font-family:var(--sans)}
+.pop b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.1}
+.pop small{display:block;font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin:4px 0 12px}
+.pop .btn{padding:11px 16px;color:#fff!important;font-size:.66rem}
+.pop-dir{display:block;margin-top:10px;font-size:.78rem;color:var(--muted)!important;text-decoration:underline}
+@media(max-width:600px){.map{height:400px}}

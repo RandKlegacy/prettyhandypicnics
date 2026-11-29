@@ -53,7 +53,7 @@
     state.pkg = id;
     const p = pkg();
     state.guests = Math.min(p.max, Math.max(p.min, state.guests));
-    EXTRAS.forEach(x => { if (x.includedIn && x.includedIn.includes(id)) state.extras.delete(x.id); });
+    EXTRAS.forEach(x => { if ((x.includedIn && x.includedIn.includes(id)) || (x.onlyFor && !x.onlyFor.includes(id))) state.extras.delete(x.id); });
     $("#linenChips").innerHTML = p.linen.map(l => `<button type="button" class="chip" data-linen="${l}">${l}</button>`).join("");
     if (!p.linen.includes(state.linen)) state.linen = p.linen[0];
     $("#linenHint").textContent = id === "handy" ? "The Handy Picnic includes a runner or a tablecloth." : "Want a particular tablecloth colour or style? Add it below.";
@@ -73,7 +73,7 @@
       return `<label class="extra${incl ? " incl" : ""}"><input type="checkbox" value="${x.id}" ${incl ? "disabled" : ""} ${state.extras.has(x.id) && !incl ? "checked" : ""}><span class="box"></span><span class="body"><b>${x.name}</b><small>${x.note}</small></span><span class="amt">${price}</span></label>`;
     };
     $("#extrasPriced").innerHTML = EXTRAS.filter(x => !x.quote).map(row).join("");
-    $("#extrasQuoted").innerHTML = EXTRAS.filter(x => x.quote).map(row).join("");
+    $("#extrasQuoted").innerHTML = EXTRAS.filter(x => x.quote && (!x.onlyFor || x.onlyFor.includes(p.id))).map(row).join("");
   }
   $("#extrasCard").addEventListener("change", e => {
     if (e.target.type !== "checkbox") return;
@@ -222,5 +222,7 @@
   const startPkg = PACKAGES.some(p => p.id === q.get("package")) ? q.get("package") : "pretty";
   if (q.get("occasion") && OCCASIONS.includes(q.get("occasion"))) setOccasion(q.get("occasion"));
   selectPackage(startPkg);
+  const startPlace = q.get("place");
+  if (startPlace && PLACES.some(g => g.items.includes(startPlace))) { $("#place").value = startPlace; selectPlace(startPlace); }
   renderCal();
 })();

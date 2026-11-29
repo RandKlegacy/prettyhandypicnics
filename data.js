@@ -2,7 +2,7 @@
 window.SITE = {
  "CONFIG": {
   "brand": "Pretty Handy Picnics",
-  "whatsappNumber": "27768807607",
+  "whatsappNumber": "27615203741",
   "email": "prettyhandypicnics@gmail.com",
   "minNoticeHours": 24,
   "maxAdvanceDays": 180,
@@ -90,7 +90,7 @@ window.SITE = {
    "max": 4,
    "extraGuest": 250,
    "hours": 4,
-   "img": "garden_night",
+   "img": "luxe",
    "tag": "The full experience",
    "sub": "For proposals, anniversaries and big moments.",
    "linen": [
@@ -117,7 +117,7 @@ window.SITE = {
    "max": 12,
    "extraGuest": 200,
    "hours": 4,
-   "img": "birthday",
+   "img": "party",
    "tag": "For groups",
    "sub": "The full Luxe experience for six to twelve guests.",
    "linen": [
@@ -126,6 +126,7 @@ window.SITE = {
     "Both"
    ],
    "plus": "Everything in Luxe, for every guest, plus",
+   "optional": "Optional extra: a styled catering table for your food, drinks and cake, set up to suit your event (quoted separately).",
    "includes": [
     "Two low tables, styled as one long table",
     "Layered rugs and premium cushions for everyone",
@@ -178,6 +179,15 @@ window.SITE = {
    "from": true,
    "perPerson": true,
    "note": "Canvas, easel, paints and brushes per guest. Price depends on canvas size."
+  },
+  {
+   "id": "cateringtable",
+   "name": "Catering table",
+   "quote": true,
+   "onlyFor": [
+    "party"
+   ],
+   "note": "An extra styled table for your catering, drinks and cake. Pretty Party only."
   },
   {
    "id": "cake",
@@ -273,17 +283,24 @@ window.SITE = {
    "group": "Northern suburbs parks",
    "items": [
     "Jack Muller Park (Bellville)",
-    "Durbanville Rose Garden",
+    "Durbanville Rose Garden (Durbanville)",
     "Tygerberg Nature Reserve (Welgemoed)",
-    "Durbanville Nature Reserve",
-    "Tyger Valley"
+    "Durbanville Nature Reserve (Durbanville)",
+    "Tyger Valley (Bellville)"
+   ]
+  },
+  {
+   "group": "Southern suburbs & city parks",
+   "items": [
+    "Arderne Gardens (Claremont)",
+    "Wynberg Park (Wynberg)",
+    "The Company's Garden (City Centre)"
    ]
   },
   {
    "group": "Elsewhere",
    "items": [
-    "A park in the southern suburbs",
-    "A nature reserve or garden elsewhere",
+    "Another park or nature reserve",
     "My home or private garden",
     "A venue or wine farm",
     "Somewhere else"
@@ -291,11 +308,10 @@ window.SITE = {
   }
  ],
  "PRIVATE": [
+  "Another park or nature reserve",
   "My home or private garden",
   "A venue or wine farm",
-  "Somewhere else",
-  "A park in the southern suburbs",
-  "A nature reserve or garden elsewhere"
+  "Somewhere else"
  ],
  "RENTALS": [
   {
