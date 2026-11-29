@@ -38,7 +38,7 @@ window.SITE = {
    "max": 2,
    "extraGuest": 0,
    "hours": 3,
-   "img": "garden_sunny",
+   "img": "handy",
    "tag": "The essentials",
    "sub": "An easy, lovely little escape for two.",
    "linen": [
@@ -65,7 +65,7 @@ window.SITE = {
    "max": 4,
    "extraGuest": 180,
    "hours": 3,
-   "img": "beach_pink",
+   "img": "pretty",
    "tag": "Most loved",
    "sub": "A more dressed-up picnic for two to four.",
    "linen": [
