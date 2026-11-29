@@ -19,11 +19,19 @@ window.SITE = {
   "extraOpenDates": [],
   "startTimes": [
    "09:00",
+   "10:00",
    "11:00",
+   "12:00",
    "13:00",
+   "14:00",
    "15:00",
-   "17:00"
+   "16:00",
+   "17:00",
+   "18:00",
+   "19:00",
+   "20:00"
   ],
+  "parkLastStart": "15:00",
   "blockedDates": [],
   "closedWeekdays": [],
   "securityDeposit": 500,
@@ -328,6 +336,16 @@ window.SITE = {
    ]
   },
   {
+   "group": "Beaches",
+   "items": [
+    "Blouberg Beach (Bloubergstrand)",
+    "Big Bay (Bloubergstrand)",
+    "Camps Bay Beach (Camps Bay)",
+    "Clifton 4th Beach (Clifton)",
+    "Llandudno Beach (Llandudno)"
+   ]
+  },
+  {
    "group": "Elsewhere",
    "items": [
     "Another park or nature reserve",
@@ -346,7 +364,21 @@ window.SITE = {
  "SOUTH": [
   "Arderne Gardens (Claremont)",
   "Wynberg Park (Wynberg)",
-  "The Company's Garden (City Centre)"
+  "The Company's Garden (City Centre)",
+  "Camps Bay Beach (Camps Bay)",
+  "Clifton 4th Beach (Clifton)",
+  "Llandudno Beach (Llandudno)"
+ ],
+ "PARKS": [
+  "Jack Muller Park (Bellville)",
+  "Durbanville Rose Garden (Durbanville)",
+  "Tygerberg Nature Reserve (Welgemoed)",
+  "Durbanville Nature Reserve (Durbanville)",
+  "Tyger Valley (Bellville)",
+  "Arderne Gardens (Claremont)",
+  "Wynberg Park (Wynberg)",
+  "The Company's Garden (City Centre)",
+  "Another park or nature reserve"
  ],
  "RENTALS": [
   {

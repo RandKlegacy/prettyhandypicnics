@@ -363,3 +363,4 @@ details p{color:var(--muted);margin:12px 0 0}
 .consent input{margin-top:4px;accent-color:var(--olive-d)}
 @media(max-width:900px){.review-grid{grid-template-columns:1fr}}
 .pkg-tag.soon{background:var(--rose);color:#fff}
+.chip[hidden]{display:none}

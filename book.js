@@ -2,6 +2,8 @@
 (function(){
   const {$, $$, money, pad, iso, addDays, fmtDate, val, wa, markErrors} = U;
   const {CONFIG, PACKAGES, EXTRAS, THEMES, GLASSES, OCCASIONS, PLACES, PRIVATE} = SITE;
+  const PARKS = SITE.PARKS || [];
+  const isPark = () => PARKS.includes(state.place);
   const state = {pkg:"pretty", guests:2, extraTime:0, extras:new Set(), theme:"", time:"", linen:"", glass:"", place:""};
   const pkg = () => PACKAGES.find(p => p.id === state.pkg);
   const priceFor = (p, g) => p.base + Math.max(0, g - p.min) * p.extraGuest;
@@ -26,7 +28,7 @@
     if ((c = e.target.closest("#themeChips .chip"))) { state.theme = state.theme === c.dataset.theme ? "" : c.dataset.theme; paint(); }
     else if ((c = e.target.closest("#glassChips .chip"))) { state.glass = state.glass === c.dataset.glass ? "" : c.dataset.glass; paint(); }
     else if ((c = e.target.closest("#linenChips .chip"))) { state.linen = c.dataset.linen; paint(); }
-    else if ((c = e.target.closest("#timeChips .chip")) && !c.disabled) { state.time = c.dataset.time; $("#f-time").classList.remove("err"); update(); }
+    else if ((c = e.target.closest("#timeChips .chip")) && !c.disabled && !c.hidden) { state.time = c.dataset.time; $("#f-time").classList.remove("err"); update(); }
   });
   function paint(){
     $$("#themeChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.theme === state.theme));
@@ -47,6 +49,7 @@
     $("#areaLabel").innerHTML = priv ? "Address or location" : "Spot details <em>(optional)</em>";
     $("#area").placeholder = priv ? "Street address, venue name or the spot you have in mind" : "e.g. near the river, under the trees, by the gazebo";
     $("#f-place").classList.remove("err"); $("#f-area").classList.remove("err");
+    if (state.time && !timeAllowed(state.time)) state.time = "";
     update();
   }
   function selectPackage(id){
@@ -121,8 +124,17 @@
       renderCal(); update();
     }
   });
+  /* Parks close around sunset, so park picnics have an earlier last start */
+  const timeAllowed = t => !isPark() || toMin(t) <= toMin(CONFIG.parkLastStart || "15:00");
   function paintTimes(){
-    $$("#timeChips .chip").forEach(c => { c.disabled = !!dateIn.value && !slotOK(dateIn.value, c.dataset.time); });
+    $$("#timeChips .chip").forEach(c => {
+      c.hidden = !timeAllowed(c.dataset.time);
+      c.disabled = !!dateIn.value && !slotOK(dateIn.value, c.dataset.time);
+    });
+    const note = $("#timeNote");
+    if (note) note.innerHTML = isPark()
+      ? `Parks close around sunset, so the latest start at a park is <b>${CONFIG.parkLastStart || "15:00"}</b>. Beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`
+      : `Picnics run about 3 hours (4 hours for Luxe and up). Park picnics start by ${CONFIG.parkLastStart || "15:00"}; beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`;
   }
   function endTime(){
     if (!state.time) return "";
@@ -137,7 +149,7 @@
     let from = false;
     lines.push({label:`${p.name} · ${state.guests} guests`, amt: priceFor(p, state.guests)});
     if ($("#occasion").value === "Proposal") lines.push({label:"Marry Me sign", amt:0, incl:true});
-    if ((SITE.SOUTH || []).includes(state.place)) lines.push({label:"Travel (southern suburbs & city)", amt: CONFIG.southTravelFee});
+    if ((SITE.SOUTH || []).includes(state.place)) lines.push({label:"Travel fee", amt: CONFIG.southTravelFee});
     if (state.extraTime) lines.push({label:`Extra time (${timeLabel(state.extraTime).slice(1)})`, amt: timeCost(state.extraTime)});
     EXTRAS.forEach(x => {
       if (!state.extras.has(x.id) || (x.includedIn && x.includedIn.includes(p.id))) return;
