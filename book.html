@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your picnic | Pretty Handy Picnics</title>
+<meta name="description" content="Build your styled picnic, see your price and send your booking request on WhatsApp.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">Now booking weekends &nbsp;·&nbsp; Open every day 21 Dec – 3 Jan</div>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Pretty Handy Picnics<small>Making moments pretty</small></a>
+    <nav class="menu" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="packages.html">Packages</a><a href="add-ons.html">Add-ons</a><a href="locations.html">Locations</a><a href="gallery.html">Gallery</a><a href="book.html" class="mobile-only">Book now</a></nav>
+    <div class="nav-cta"><a class="btn" href="book.html">Book now</a></div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="#1F2519" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main>
+
+<section class="page-hero" style="padding-bottom:50px"><div class="narrow"><span class="label">Book now</span><h1>Build your <em class="i">picnic.</em></h1><p class="lead">Choose your picnic, date and extras, and watch your total update as you go. Then send your request on WhatsApp and we'll confirm availability.</p></div></section>
+<section class="wrap" style="padding-bottom:120px">
+<form class="builder" id="bookingForm" novalidate>
+  <div>
+    <div class="bstep"><div class="bstep-h"><i>01</i><h3>Your picnic</h3></div>
+      <div class="opts" id="pkgOptions"></div>
+      <div style="margin-top:16px">
+        <div class="srow"><div><b>Number of guests</b><small id="guestHint"></small></div><div class="stepper"><button type="button" data-step="guests" data-d="-1" aria-label="Fewer guests">−</button><output id="guestsOut">2</output><button type="button" data-step="guests" data-d="1" aria-label="More guests">+</button></div></div>
+        <div class="srow"><div><b>Extra time</b><small>R150 for 30 minutes · R250 per extra hour</small></div><div class="stepper"><button type="button" data-step="time" data-d="-1" aria-label="Less time">−</button><output id="timeOut">None</output><button type="button" data-step="time" data-d="1" aria-label="More time">+</button></div></div>
+      </div>
+    </div>
+    <div class="bstep"><div class="bstep-h"><i>02</i><h3>When &amp; where</h3></div>
+      <div class="field" id="f-date"><span>Date</span><input type="hidden" id="date"><div class="cal" id="cal"></div><span class="msg">Please choose a date.</span></div>
+      <p class="hint" id="dateHint"></p>
+      <p class="hint">We take bookings on weekends, and every day from 21 December to 3 January. Need a weekday? <a class="link" href="https://wa.me/'+WHATSAPP+'?text=Hi%20Pretty%20Handy%20Picnics!%20I%27d%20like%20to%20ask%20about%20a%20weekday%20picnic." target="_blank" rel="noopener">Message us</a> and we'll try to make a plan.</p>
+      <div class="field" id="f-time"><span>Start time</span><div class="chips" id="timeChips"></div><span class="msg">Please choose a start time.</span><p class="hint" id="endHint"></p></div>
+      <label class="field" id="f-place"><span>Location</span><select id="place"><option value="">Choose a location…</option></select><span class="msg">Please choose a location.</span></label>
+      <label class="field" id="f-area"><span id="areaLabel">Spot details <em>(optional)</em></span><input id="area" placeholder="e.g. near the river, or your street address"><span class="msg">Please add the address.</span></label>
+    </div>
+    <div class="bstep"><div class="bstep-h"><i>03</i><h3>Occasion &amp; colours</h3></div>
+      <label class="field"><span>What are you celebrating?</span><select id="occasion"><option value="">Choose an occasion…</option></select></label>
+      <div class="field"><span>Colour theme</span><div class="chips" id="themeChips"></div></div>
+      <details class="more"><summary>More styling options (optional)</summary>
+        <div class="field" style="margin-top:20px"><span>Table linen</span><div class="chips" id="linenChips"></div><p class="hint" id="linenHint"></p></div>
+        <div class="field"><span>Glass style <em>(subject to availability)</em></span><div class="chips" id="glassChips"></div></div>
+        <label class="field"><span>Colours, tablecloth or details you'd love</span><input id="colours" placeholder="e.g. sage tablecloth, blush napkins, a gold '30' sign"></label>
+      </details>
+    </div>
+    <div class="bstep" id="extrasCard"><div class="bstep-h"><i>04</i><h3>Add-ons</h3><em>Optional</em></div>
+      <div id="extrasPriced"></div>
+      <div class="grp">From our trusted partners · quoted separately</div>
+      <div id="extrasQuoted"></div>
+    </div>
+    <div class="bstep"><div class="bstep-h"><i>05</i><h3>Your details</h3></div>
+      <div class="row2" style="margin-top:-20px">
+        <label class="field" id="f-name"><span>Your name</span><input id="name" autocomplete="name"><span class="msg">Please add your name.</span></label>
+        <label class="field" id="f-phone"><span>Cellphone / WhatsApp</span><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 082 123 4567"><span class="msg">Please add a number we can reach you on.</span></label>
+      </div>
+      <label class="field" style="margin-top:20px"><span>Email <em>(optional)</em></span><input id="email" type="email" autocomplete="email"></label>
+      <label class="field" style="margin-top:20px"><span>Anything else we should know? <em>(optional)</em></span><textarea id="notes" placeholder="Surprise details, the feel you're going for, accessibility needs…"></textarea></label>
+    </div>
+  </div>
+  <aside class="summary" id="summary" aria-live="polite">
+    <span class="label">Your picnic</span>
+    <div class="sum-name" id="sumName"></div>
+    <div class="when">
+      <div><span>Date</span><strong id="sumDate">Not chosen</strong></div>
+      <div><span>Time</span><strong id="sumTime">Not chosen</strong></div>
+      <div><span>Guests</span><strong id="sumGuests">2</strong></div>
+      <div><span>Where</span><strong id="sumPlace">Not chosen</strong></div>
+    </div>
+    <ul class="lines" id="sumLines"></ul>
+    <div class="total"><span>Estimated total</span><b id="sumTotal"></b></div>
+    <div class="pay"><div><span>Pay in full once we confirm your date</span></div><div><span>Refundable security deposit</span><strong id="sumDeposit"></strong></div></div>
+    <button type="submit" class="btn full">Send request on WhatsApp</button>
+    <p class="sum-note" style="margin-top:12px"><a href="#" class="link" id="emailLink">Or send by email instead</a></p>
+    <div class="sent" id="sentMsg">WhatsApp should have opened with your request filled in. Just press <b>send</b> and we'll get back to you.</div>
+    <p class="sum-note">Sending a request doesn't commit you to anything. Food &amp; drinks are not included.</p>
+  </aside>
+</form>
+<p class="center muted" style="margin-top:60px">Just want to rent tables or décor? <a class="link" href="add-ons.html#rentals" style="margin-left:8px">See rentals</a></p>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="index.html">Pretty Handy Picnics<small>Making moments pretty</small></a><p>Styled picnics for every occasion across Cape Town. We set the table. You make the memories.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="packages.html">Packages</a></li><li><a href="add-ons.html">Add-ons &amp; rentals</a></li><li><a href="locations.html">Locations</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="https://wa.me/27768807607" target="_blank" rel="noopener">WhatsApp 076 880 7607</a></li><li><a href="mailto:prettyhandypicnics@gmail.com">prettyhandypicnics@gmail.com</a></li><li>Cape Town, northern suburbs</li><li><a href="book.html">Book your picnic</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© <span class="yr"></span> Pretty Handy Picnics</span><span>Food &amp; drinks not included in packages</span></div>
+  </div>
+</footer>
+<div class="mobile-bar" id="mobileBar"><div><small>Your picnic</small><b id="barTotal"></b></div><a class="btn" href="#summary">Review &amp; send</a></div>
+<script src="data.js"></script><script src="site.js"></script><script src="book.js"></script>
+</body>
+</html>

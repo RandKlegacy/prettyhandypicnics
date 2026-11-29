@@ -1,0 +1,226 @@
+/* Booking builder */
+(function(){
+  const {$, $$, money, pad, iso, addDays, fmtDate, val, wa, markErrors} = U;
+  const {CONFIG, PACKAGES, EXTRAS, THEMES, GLASSES, OCCASIONS, PLACES, PRIVATE} = SITE;
+  const state = {pkg:"pretty", guests:2, extraTime:0, extras:new Set(), theme:"", time:"", linen:"", glass:"", place:""};
+  const pkg = () => PACKAGES.find(p => p.id === state.pkg);
+  const priceFor = (p, g) => p.base + Math.max(0, g - p.min) * p.extraGuest;
+  const timeCost = n => Math.floor(n/2)*250 + (n%2)*150;
+  const timeLabel = n => n === 0 ? "None" : (n >= 2 ? `+${Math.floor(n/2)}h${n%2 ? " 30m" : ""}` : "+30m");
+  const guestsTxt = p => p.min === p.max ? `${p.min} guests` : `${p.min}–${p.max} guests`;
+
+  /* Render controls */
+  $("#pkgOptions").innerHTML = PACKAGES.map(p => `<label class="opt" data-id="${p.id}"><input type="radio" name="pkg" value="${p.id}"><img src="${p.img}.webp" alt=""><span><b>${p.name}</b><small>${guestsTxt(p)} · ${p.hours} hrs</small></span><span class="p">${money(p.base)}</span></label>`).join("");
+  $("#pkgOptions").addEventListener("change", e => { if (e.target.name === "pkg") selectPackage(e.target.value); });
+  $("#place").insertAdjacentHTML("beforeend", PLACES.map(g => `<optgroup label="${g.group}">${g.items.map(i => `<option>${i}</option>`).join("")}</optgroup>`).join(""));
+  $("#place").addEventListener("change", e => selectPlace(e.target.value));
+  $("#occasion").insertAdjacentHTML("beforeend", OCCASIONS.map(o => `<option>${o.replace(/&/g,"&amp;")}</option>`).join(""));
+  $("#occasion").addEventListener("change", () => update());
+  const sw = t => t.colors.map(c => `<em style="background:${c}"></em>`).join("");
+  $("#themeChips").innerHTML = THEMES.map(t => `<button type="button" class="chip" data-theme="${t.id}"><span class="sw">${sw(t)}</span>${t.id}</button>`).join("") + `<button type="button" class="chip" data-theme="Help me choose">Help me choose</button>`;
+  $("#glassChips").innerHTML = GLASSES.map(g => `<button type="button" class="chip" data-glass="${g}">${g}</button>`).join("");
+  $("#timeChips").innerHTML = CONFIG.startTimes.map(t => `<button type="button" class="chip" data-time="${t}">${t}</button>`).join("");
+
+  document.addEventListener("click", e => {
+    let c;
+    if ((c = e.target.closest("#themeChips .chip"))) { state.theme = state.theme === c.dataset.theme ? "" : c.dataset.theme; paint(); }
+    else if ((c = e.target.closest("#glassChips .chip"))) { state.glass = state.glass === c.dataset.glass ? "" : c.dataset.glass; paint(); }
+    else if ((c = e.target.closest("#linenChips .chip"))) { state.linen = c.dataset.linen; paint(); }
+    else if ((c = e.target.closest("#timeChips .chip")) && !c.disabled) { state.time = c.dataset.time; $("#f-time").classList.remove("err"); update(); }
+  });
+  function paint(){
+    $$("#themeChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.theme === state.theme));
+    $$("#glassChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.glass === state.glass));
+    $$("#linenChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.linen === state.linen));
+    $$("#timeChips .chip").forEach(c => c.classList.toggle("sel", c.dataset.time === state.time));
+    if (typeof paintTimes === "function") paintTimes();
+    $$(".opt[data-id]").forEach(o => { const on = o.dataset.id === state.pkg; o.classList.toggle("sel", on); o.querySelector("input").checked = on; });
+  }
+  function setOccasion(o){
+    $("#occasion").value = o;
+    if (o === "Paint & sip") state.extras.add("paint");
+    if (o === "Birthday") state.extras.add("balloons");
+  }
+  function selectPlace(id){
+    state.place = id;
+    const priv = PRIVATE.includes(id);
+    $("#areaLabel").innerHTML = priv ? "Address or location" : "Spot details <em>(optional)</em>";
+    $("#area").placeholder = priv ? "Street address, venue name or the spot you have in mind" : "e.g. near the river, under the trees, by the gazebo";
+    $("#f-place").classList.remove("err"); $("#f-area").classList.remove("err");
+    update();
+  }
+  function selectPackage(id){
+    state.pkg = id;
+    const p = pkg();
+    state.guests = Math.min(p.max, Math.max(p.min, state.guests));
+    EXTRAS.forEach(x => { if (x.includedIn && x.includedIn.includes(id)) state.extras.delete(x.id); });
+    $("#linenChips").innerHTML = p.linen.map(l => `<button type="button" class="chip" data-linen="${l}">${l}</button>`).join("");
+    if (!p.linen.includes(state.linen)) state.linen = p.linen[0];
+    $("#linenHint").textContent = id === "handy" ? "The Handy Picnic includes a runner or a tablecloth." : "Want a particular tablecloth colour or style? Add it below.";
+    update();
+  }
+  $$("[data-step]").forEach(b => b.addEventListener("click", () => {
+    const d = Number(b.dataset.d), p = pkg();
+    if (b.dataset.step === "guests") state.guests = Math.min(p.max, Math.max(p.min, state.guests + d));
+    else state.extraTime = Math.min(4, Math.max(0, state.extraTime + d));
+    update();
+  }));
+  function renderExtras(){
+    const p = pkg();
+    const row = x => {
+      const incl = x.includedIn && x.includedIn.includes(p.id);
+      const price = incl ? "Included" : x.quote ? "On quote" : (x.from ? "from " : "") + money(x.price) + (x.perPerson ? " pp" : "");
+      return `<label class="extra${incl ? " incl" : ""}"><input type="checkbox" value="${x.id}" ${incl ? "disabled" : ""} ${state.extras.has(x.id) && !incl ? "checked" : ""}><span class="box"></span><span class="body"><b>${x.name}</b><small>${x.note}</small></span><span class="amt">${price}</span></label>`;
+    };
+    $("#extrasPriced").innerHTML = EXTRAS.filter(x => !x.quote).map(row).join("");
+    $("#extrasQuoted").innerHTML = EXTRAS.filter(x => x.quote).map(row).join("");
+  }
+  $("#extrasCard").addEventListener("change", e => {
+    if (e.target.type !== "checkbox") return;
+    e.target.checked ? state.extras.add(e.target.value) : state.extras.delete(e.target.value);
+    update(false);
+  });
+
+  /* Date: availability calendar */
+  const dateIn = $("#date"), maxD = addDays(CONFIG.maxAdvanceDays);
+  const toMin = t => { const [h, m] = t.split(":").map(Number); return h*60 + m; };
+  const slotTime = (v, t) => { const d = new Date(v + "T00:00"); d.setMinutes(toMin(t)); return d; };
+  const slotOK = (v, t) => slotTime(v, t) - new Date() >= CONFIG.minNoticeHours * 3600e3;
+  function isOpen(v){
+    if (CONFIG.blockedDates.includes(v)) return false;
+    const d = new Date(v + "T00:00");
+    if (d > maxD) return false;
+    if (!CONFIG.startTimes.some(t => slotOK(v, t))) return false;
+    if (CONFIG.extraOpenDates.includes(v)) return true;
+    if (CONFIG.openEveryDay.some(([a, b]) => v >= a && v <= b)) return true;
+    return CONFIG.openWeekdays.includes(d.getDay());
+  }
+  let calMonth = (() => { const d = new Date(); d.setDate(1); d.setHours(0,0,0,0); for (let i = 0; i < 60; i++) { const x = addDays(i); if (isOpen(iso(x))) { x.setDate(1); return x; } } return d; })();
+  function renderCal(){
+    const y = calMonth.getFullYear(), m = calMonth.getMonth();
+    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+    const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0,0,0,0);
+    let cells = "";
+    for (let i = 0; i < lead; i++) cells += "<span></span>";
+    for (let d = 1; d <= days; d++) {
+      const v = iso(new Date(y, m, d)), open = isOpen(v);
+      cells += `<button type="button" data-d="${v}" ${open ? "" : "disabled"} class="${v === dateIn.value ? "sel" : ""}">${d}</button>`;
+    }
+    $("#cal").innerHTML = `<div class="cal-head"><button type="button" class="cal-nav" data-nav="-1" ${calMonth <= thisMonth ? "disabled" : ""} aria-label="Previous month">‹</button><b>${first.toLocaleDateString("en-ZA", {month:"long", year:"numeric"})}</b><button type="button" class="cal-nav" data-nav="1" aria-label="Next month">›</button></div>
+      <div class="cal-grid cal-dow">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x => `<span>${x}</span>`).join("")}</div>
+      <div class="cal-grid">${cells}</div>`;
+  }
+  $("#cal").addEventListener("click", e => {
+    const nav = e.target.closest("[data-nav]"), day = e.target.closest("[data-d]");
+    if (nav) { calMonth.setMonth(calMonth.getMonth() + Number(nav.dataset.nav)); renderCal(); }
+    else if (day && !day.disabled) {
+      dateIn.value = day.dataset.d;
+      if (state.time && !slotOK(dateIn.value, state.time)) state.time = "";
+      $("#f-date").classList.remove("err");
+      $("#dateHint").textContent = "Lovely, that date is open for requests. We'll confirm availability when you send your request.";
+      renderCal(); update();
+    }
+  });
+  function paintTimes(){
+    $$("#timeChips .chip").forEach(c => { c.disabled = !!dateIn.value && !slotOK(dateIn.value, c.dataset.time); });
+  }
+  function endTime(){
+    if (!state.time) return "";
+    const [h, m] = state.time.split(":").map(Number);
+    const mins = h*60 + m + pkg().hours*60 + state.extraTime*30;
+    return `${pad(Math.floor(mins/60) % 24)}:${pad(mins % 60)}`;
+  }
+
+  /* Pricing */
+  function calc(){
+    const p = pkg(), lines = [], quotes = [];
+    let from = false;
+    lines.push({label:`${p.name} · ${state.guests} guests`, amt: priceFor(p, state.guests)});
+    if ($("#occasion").value === "Proposal") lines.push({label:"Marry Me sign", amt:0, incl:true});
+    if (state.extraTime) lines.push({label:`Extra time (${timeLabel(state.extraTime).slice(1)})`, amt: timeCost(state.extraTime)});
+    EXTRAS.forEach(x => {
+      if (!state.extras.has(x.id) || (x.includedIn && x.includedIn.includes(p.id))) return;
+      if (x.quote) { quotes.push(x.name); return; }
+      if (x.from) from = true;
+      const amt = x.perPerson ? x.price * state.guests : x.price;
+      lines.push({label: x.perPerson ? `${x.name} (${state.guests} × ${money(x.price)})` : x.name, amt, from: x.from});
+    });
+    return {lines, quotes, from, total: lines.reduce((s, l) => s + l.amt, 0)};
+  }
+  function update(rerender = true){
+    const p = pkg(), c = calc();
+    if (rerender) renderExtras();
+    $("#guestsOut").textContent = state.guests;
+    $("#timeOut").textContent = timeLabel(state.extraTime);
+    $('[data-step="guests"][data-d="-1"]').disabled = state.guests <= p.min;
+    $('[data-step="guests"][data-d="1"]').disabled = state.guests >= p.max;
+    $('[data-step="time"][data-d="-1"]').disabled = state.extraTime <= 0;
+    $('[data-step="time"][data-d="1"]').disabled = state.extraTime >= 4;
+    $("#guestHint").textContent = p.min === p.max ? `${p.name} is for ${p.min} guests` : `${guestsTxt(p)} · ${money(p.extraGuest)} per extra guest`;
+    $("#endHint").textContent = state.time ? `Your picnic runs ${state.time}–${endTime()}. We set up before you arrive.` : `${p.name} is ${p.hours} hours. We set up before you arrive.`;
+    $("#sumName").textContent = p.name;
+    $("#sumDate").textContent = dateIn.value ? fmtDate(dateIn.value) : "Not chosen";
+    $("#sumTime").textContent = state.time ? `${state.time}–${endTime()}` : "Not chosen";
+    $("#sumGuests").textContent = state.guests;
+    $("#sumPlace").textContent = state.place || "Not chosen";
+    $("#sumLines").innerHTML = c.lines.map(l => `<li class="${l.incl ? "incl" : ""}"><span>${l.label}</span><span>${l.incl ? "Included" : (l.from ? "from " : "") + money(l.amt)}</span></li>`).join("")
+      + c.quotes.map(q => `<li class="q"><span>${q}</span><span>On quote</span></li>`).join("");
+    $("#sumTotal").innerHTML = (c.from ? "<small>from</small>" : "") + money(c.total);
+    const bar = $("#barTotal"); if (bar) bar.textContent = (c.from ? "from " : "") + money(c.total);
+    $("#sumDeposit").textContent = money(CONFIG.securityDeposit);
+    paint();
+  }
+
+  /* Send */
+  function buildMessage(){
+    const p = pkg(), c = calc();
+    const extras = c.lines.slice(1).map(l => `• ${l.label}: ${l.incl ? "included" : (l.from ? "from " : "") + money(l.amt)}`).concat(c.quotes.map(q => `• ${q}: please quote`));
+    return [
+      `Hi ${CONFIG.brand}! I'd like to book a picnic 🧺`, ``,
+      `*Package:* ${p.name}`, `*Guests:* ${state.guests}`,
+      `*Occasion:* ${val("occasion") || "Not specified"}`, `*Theme:* ${state.theme || "Not chosen"}`,
+      `*Table linen:* ${state.linen}`, `*Glasses:* ${state.glass || "No preference"}`,
+      val("colours") ? `*Colours / details:* ${val("colours")}` : null,
+      `*Location:* ${state.place}${val("area") ? " – " + val("area") : ""}`,
+      `*Date:* ${fmtDate(dateIn.value)}`, `*Time:* ${state.time} – ${endTime()}`, ``,
+      `*Extras:*`, extras.length ? extras.join("\n") : "None", ``,
+      `*Estimated total:* ${c.from ? "from " : ""}${money(c.total)}`, ``,
+      `*Name:* ${val("name")}`, `*Phone:* ${val("phone")}`,
+      val("email") ? `*Email:* ${val("email")}` : null, val("notes") ? `*Notes:* ${val("notes")}` : null
+    ].filter(x => x !== null).join("\n");
+  }
+  window.buildMessage = buildMessage;
+  ["area","name","phone"].forEach(id => document.getElementById(id).addEventListener("input", () => document.getElementById("f-" + id).classList.remove("err")));
+  const validate = () => markErrors([
+      ["f-date", !!dateIn.value], ["f-time", !!state.time], ["f-place", !!state.place],
+      ["f-area", !PRIVATE.includes(state.place) || !!val("area")],
+      ["f-name", !!val("name")], ["f-phone", val("phone").replace(/\D/g, "").length >= 9]
+    ]);
+  $("#emailLink").addEventListener("click", e => {
+    e.preventDefault();
+    if (!validate()) return;
+    const body = buildMessage().replace(/\*/g, "");
+    const url = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Picnic request: " + pkg().name)}&body=${encodeURIComponent(body)}`;
+    location.href = url;
+    $("#sentMsg").innerHTML = `Your email should have opened with your request filled in. If it didn't, email us at <b>${CONFIG.email}</b>.`;
+    $("#sentMsg").classList.add("show");
+  });
+  $("#bookingForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validate()) return;
+    const url = wa(buildMessage()), w = window.open(url, "_blank");
+    $("#sentMsg").innerHTML = w ? "WhatsApp should have opened with your request filled in. Just press <b>send</b> and we'll get back to you." : `Your request is ready. <a class="link" href="${url}" target="_blank" rel="noopener">Open WhatsApp to send it</a>`;
+    $("#sentMsg").classList.add("show");
+  });
+
+  /* Mobile bar */
+  const bar = $("#mobileBar");
+  if (bar) new IntersectionObserver(es => es.forEach(en => bar.classList.toggle("hide", en.isIntersecting)), {threshold:.05}).observe($("#summary"));
+
+  /* Start from URL, e.g. book.html?package=luxe&occasion=Proposal */
+  const q = new URLSearchParams(location.search);
+  const startPkg = PACKAGES.some(p => p.id === q.get("package")) ? q.get("package") : "pretty";
+  if (q.get("occasion") && OCCASIONS.includes(q.get("occasion"))) setOccasion(q.get("occasion"));
+  selectPackage(startPkg);
+  renderCal();
+})();
