@@ -1,0 +1,7 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/picnics/", "permanent": false },
+    { "source": "/:page(index|how-it-works|packages|add-ons|locations|gallery|reviews|book).html", "destination": "/picnics/:page.html", "permanent": true }
+  ]
+}
