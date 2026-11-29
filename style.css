@@ -363,3 +363,18 @@ details p{color:var(--muted);margin:12px 0 0}
 .consent input{margin-top:4px;accent-color:var(--olive-d)}
 @media(max-width:900px){.review-grid{grid-template-columns:1fr}}
 .pkg-tag.soon{background:var(--rose);color:#fff}
+/* --- Pretty Handy refresh: blush & rose --- */
+:root{--paper:#FBF6F3;--olive-d:#2B2326;--olive:#9E4F48}
+.btn{background:#9E4F48;border-color:#9E4F48}
+.btn:hover{background:#2B2326;border-color:#2B2326}
+.btn.ghost{background:transparent;color:#9E4F48;border-color:#9E4F48}
+.btn.ghost:hover{background:#9E4F48;color:#fff}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.hero .btn.ghost:hover{background:#fff;color:#2B2326}
+.topbar{background:#F4E1DB;color:#5A3A36}
+.brand .ph{font-style:italic;font-size:1.95rem;display:inline-flex;align-items:flex-start;gap:3px;color:#2B2326}
+.brand .ph svg{width:11px;height:11px;margin-top:2px;flex-shrink:0}
+.brand small{color:#55623B;letter-spacing:.42em}
+.footer .brand .ph{color:#fff}
+.footer .brand small{color:#C9CFBC}
+.opt.sel{background:#F9ECE8}

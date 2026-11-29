@@ -11,7 +11,7 @@
   }).addTo(map);
   const pts = [];
   (window.PINS || []).forEach(p => {
-    const colour = p.region === "north" ? "#323C22" : "#C47A70";
+    const colour = p.region === "north" ? "#55623B" : "#C47A70";
     const m = L.circleMarker([p.lat, p.lng], {radius: 10, color: "#fff", weight: 3, fillColor: colour, fillOpacity: 1}).addTo(map);
     m.bindPopup(`<div class="pop"><b>${p.name}</b><small>${p.area}</small>
       <a class="btn" href="book.html?place=${encodeURIComponent(p.label)}">Book here</a>
