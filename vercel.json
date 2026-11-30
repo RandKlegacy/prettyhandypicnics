@@ -2,11 +2,6 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/picnics/",
-      "permanent": false
-    },
-    {
       "source": "/picnics/add-ons.html",
       "destination": "/picnics/rentals.html",
       "permanent": true
