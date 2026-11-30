@@ -57,7 +57,7 @@ window.SITE = {
    "hours": 3,
    "img": "handy",
    "tag": "The essentials",
-   "sub": "An easy, lovely little escape for two.",
+   "sub": "Just the two of you, a view, and nothing to carry.",
    "linen": [
     "Table runner",
     "Tablecloth"
@@ -85,7 +85,7 @@ window.SITE = {
    "hours": 3,
    "img": "pretty",
    "tag": "Most loved",
-   "sub": "A more dressed-up picnic for two to four.",
+   "sub": "A little more dressed up, for when it's a bit of an occasion.",
    "linen": [
     "Table runner",
     "Tablecloth",
@@ -111,7 +111,7 @@ window.SITE = {
    "hours": 4,
    "img": "luxe",
    "tag": "The full experience",
-   "sub": "For proposals, anniversaries and big moments.",
+   "sub": "For the \"will you?\", the anniversary, or the big \"I love you\".",
    "linen": [
     "Table runner",
     "Tablecloth",
@@ -139,7 +139,7 @@ window.SITE = {
    "hours": 4,
    "img": "party",
    "tag": "For groups",
-   "sub": "The full Luxe experience for six to twelve guests.",
+   "sub": "Your favourite people around one long, gorgeous table.",
    "linen": [
     "Table runner",
     "Tablecloth",
@@ -166,7 +166,7 @@ window.SITE = {
    "hours": 4,
    "img": "corporate",
    "tag": "Coming soon",
-   "sub": "A long, generous table for thirteen to twenty guests.",
+   "sub": "The whole crew. Yes, even the cousins.",
    "linen": [
     "Table runner",
     "Tablecloth",
