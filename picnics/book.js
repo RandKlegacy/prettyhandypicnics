@@ -61,6 +61,9 @@
     $("#linenChips").innerHTML = p.linen.map(l => ART ? `<button type="button" class="chip vis" data-linen="${l}">${ART.linenIcon(l)}<span>${l === "Both" ? "Runner & tablecloth" : l}</span></button>` : `<button type="button" class="chip" data-linen="${l}">${l}</button>`).join("");
     if (!p.linen.includes(state.linen)) state.linen = p.linen[0];
     $("#linenHint").textContent = id === "handy" ? "The Handy Picnic includes a runner or a tablecloth." : "Want a particular tablecloth colour or style? Add it below.";
+    if (dateIn.value && !isOpen(dateIn.value)) { dateIn.value = ""; state.time = ""; $("#dateHint").textContent = "Big groups need at least 3 working days' notice, so please choose a later date."; }
+    else if (!dateIn.value) $("#dateHint").textContent = isBig() ? "Big groups need at least 3 working days' notice." : "";
+    renderCal();
     update();
   }
   $$("[data-step]").forEach(b => b.addEventListener("click", () => {
@@ -90,8 +93,12 @@
   const toMin = t => { const [h, m] = t.split(":").map(Number); return h*60 + m; };
   const slotTime = (v, t) => { const d = new Date(v + "T00:00"); d.setMinutes(toMin(t)); return d; };
   const slotOK = (v, t) => slotTime(v, t) - new Date() >= CONFIG.minNoticeHours * 3600e3;
+  /* Big groups (Pretty Party, Grand Gathering) need at least 3 working days' notice */
+  const isBig = () => (CONFIG.bigGroupPackages || []).includes(state.pkg);
+  const bigEarliest = (() => { const d = new Date(); d.setHours(0,0,0,0); let n = 0; while (n < (CONFIG.bigGroupWorkingDays || 3)) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n++; } return iso(d); })();
   function isOpen(v){
     if (CONFIG.blockedDates.includes(v)) return false;
+    if (isBig() && v < bigEarliest) return false;
     const d = new Date(v + "T00:00");
     if (d > maxD) return false;
     if (!CONFIG.startTimes.some(t => slotOK(v, t))) return false;

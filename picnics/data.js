@@ -5,6 +5,8 @@ window.SITE = {
   "whatsappNumber": "27768807607",
   "email": "prettyhandypicnics@gmail.com",
   "minNoticeHours": 24,
+  "bigGroupPackages": ["party", "grand"],
+  "bigGroupWorkingDays": 3,
   "maxAdvanceDays": 180,
   "openWeekdays": [
    0,
