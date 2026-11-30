@@ -1,16 +1,16 @@
 (function(){
   const {$, $$, money, iso, addDays, fmtDate, val, wa, markErrors} = U, C = SITE.CONFIG, R = SITE.RENTALS;
-  const HOURS = C.rentalHours || 6, LATE = C.rentalLateFee || 100, BACK = C.rentalFullDayReturn || "10:00";
+  const HOURS = C.rentalHours || 6, LATE = C.rentalLateFee || 100, BACK = C.rentalEveningReturn || "10:00", EVE_FROM = C.rentalEveningCollectFrom || "15:00";
   const TIMES = C.rentalCollectTimes || ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
-  const rent = {qty:{}, length:"short", time:"", collect:"I'll collect"};
-  const full = () => rent.length === "full";
-  const priceOf = r => full() ? (r.fullDay || r.price) : r.price;
+  const rent = {qty:{}, length:"day", time:"", collect:"I'll collect"};
+  const full = () => rent.length === "evening";
+  const priceOf = r => full() ? (r.evening || r.price) : r.price;
   const addH = (t, h) => { const [a, b] = t.split(":").map(Number); return `${String((a + h) % 24).padStart(2, "0")}:${String(b).padStart(2, "0")}`; };
-  const latestShort = addH("20:00", -HOURS);
-  const timeOK = t => full() || t <= latestShort;
+  const latestShort = C.rentalDayLatestCollect || addH("20:00", -HOURS);
+  const timeOK = t => full() ? t >= EVE_FROM : t <= latestShort;
   const returnBy = () => !rent.time ? "" : full() ? `${BACK} the next morning` : `${addH(rent.time, HOURS)} the same day`;
 
-  const renderItems = () => $("#rentItems").innerHTML = R.map(r => `<div class="srow"><div><b>${r.name}</b><small>${r.note ? r.note + " · " : ""}${full() ? `${HOURS} hours ${money(r.price)} · <b>Full day ${money(r.fullDay || r.price)}</b>` : `<b>${HOURS} hours ${money(r.price)}</b> · Full day ${money(r.fullDay || r.price)}`}</small></div>
+  const renderItems = () => $("#rentItems").innerHTML = R.map(r => `<div class="srow"><div><b>${r.name}</b><small>${r.note ? r.note + " · " : ""}${full() ? `Daytime ${money(r.price)} · <b>Evening ${money(r.evening || r.price)}</b>` : `<b>Daytime ${money(r.price)}</b> · Evening ${money(r.evening || r.price)}`}</small></div>
     <div class="stepper" style="background:#fff"><button type="button" data-r="${r.id}" data-d="-1" aria-label="Remove one">−</button><output id="rq-${r.id}">0</output><button type="button" data-r="${r.id}" data-d="1" aria-label="Add one">+</button></div></div>`).join("");
   renderItems();
   $("#rTimes").innerHTML = TIMES.map(t => `<button type="button" class="chip" data-t="${t}">${t}</button>`).join("");
@@ -27,13 +27,13 @@
     $$("#rLength .chip").forEach(c => c.classList.toggle("sel", c.dataset.v === rent.length));
     $$("#rTimes .chip").forEach(c => { c.hidden = !timeOK(c.dataset.t); c.classList.toggle("sel", c.dataset.t === rent.time); });
     $("#rLengthHint").innerHTML = full()
-      ? `Collect any time and bring everything back by <b>${BACK} the next morning</b>. Perfect for evening and sunset picnics.`
-      : `Everything comes back within <b>${HOURS} hours</b> of collection: time to set up, enjoy your picnic and pack up. Planning an evening picnic? Choose <b>Full day</b>.`;
+      ? `Collect from ${EVE_FROM}, enjoy your evening, and bring everything back by <b>${BACK} the next morning</b>. Because the pieces stay with you overnight, evening rentals cost a little more.`
+      : `Collect in the morning or early afternoon and bring everything back within <b>${HOURS} hours</b>, the same day. That's time to set up, enjoy your picnic and pack up. Picnicking in the evening? Choose <b>Evening</b>.`;
     $("#rReturnHint").innerHTML = rent.time
       ? `Please return everything by <b>${returnBy()}</b>. Late returns are ${money(LATE)} per hour.`
-      : (full() ? "" : `Latest collection for a ${HOURS}-hour rental is ${latestShort}.`);
+      : (full() ? `Evening collections are from ${EVE_FROM}.` : `Latest daytime collection is ${latestShort}.`);
     const c = calc();
-    $("#rentLines").innerHTML = c.items.length ? c.items.map(i => `<li><span>${i.label}</span><span>${money(i.amt)}</span></li>`).join("") + `<li class="q"><span>${full() ? "Full day, back next morning" : HOURS + "-hour rental"}</span><span></span></li>` : `<li class="q"><span>Nothing added yet</span><span></span></li>`;
+    $("#rentLines").innerHTML = c.items.length ? c.items.map(i => `<li><span>${i.label}</span><span>${money(i.amt)}</span></li>`).join("") + `<li class="q"><span>${full() ? "Evening rental, back next morning" : "Daytime rental, " + HOURS + " hours"}</span><span></span></li>` : `<li class="q"><span>Nothing added yet</span><span></span></li>`;
     $("#rentTotal").textContent = money(c.total);
     $("#rentDeposit").textContent = money(C.rentalDeposit);
     $("#rentMsg").textContent = c.items.length ? "We'll confirm availability and send your invoice." : "Add at least one item to send a request.";
@@ -46,7 +46,7 @@
     if (!c.items.length) { $("#rentMsg").style.color = "#B03A2E"; return; }
     if (!markErrors([["r-date", !!rDate.value], ["r-time", !!rent.time], ["r-name", !!val("rName")], ["r-phone", val("rPhone").replace(/\D/g,"").length >= 9]])) return;
     const msg = [`Hi ${C.brand}! I'd like to rent some pieces 🧺`, ``, ...c.items.map(i => `• ${i.label}: ${money(i.amt)}`), ``,
-      `*Rental:* ${full() ? "Full day (back next morning)" : HOURS + " hours"}`,
+      `*Rental:* ${full() ? "Evening (back next morning)" : "Daytime (" + HOURS + " hours)"}`,
       `*Date:* ${fmtDate(rDate.value)}`, `*Collection time:* ${rent.time}`, `*Return by:* ${returnBy()}`, `*Collection:* ${rent.collect}`,
       `*Rental total:* ${money(c.total)} (+ ${money(C.rentalDeposit)} refundable deposit)`, ``,
       `*Name:* ${val("rName")}`, `*Phone:* ${val("rPhone")}`, val("rNotes") ? `*Notes:* ${val("rNotes")}` : null].filter(x => x !== null).join("\n");

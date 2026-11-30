@@ -40,8 +40,10 @@ window.SITE = {
   "rentalDeposit": 500,
   "rentalHours": 6,
   "rentalLateFee": 100,
-  "rentalCollectTimes": ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
-  "rentalFullDayReturn": "10:00",
+  "rentalCollectTimes": ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"],
+  "rentalEveningReturn": "09:00",
+  "rentalEveningCollectFrom": "13:00",
+  "rentalDayLatestCollect": "12:00",
   "southTravelFee": 200
  },
  "PACKAGES": [
@@ -439,62 +441,62 @@ window.SITE = {
    "id": "table",
    "name": "Low picnic table",
    "price": 400,
-   "fullDay": 600
+   "evening": 600
   },
   {
    "id": "rug",
    "name": "Picnic rug",
    "price": 80,
-   "fullDay": 120
+   "evening": 120
   },
   {
    "id": "cushion",
    "name": "Floor cushion",
    "price": 40,
-   "fullDay": 60
+   "evening": 60
   },
   {
    "id": "setting",
    "name": "Place setting",
    "note": "Plates, cutlery, placemat and glass",
    "price": 50,
-   "fullDay": 75
+   "evening": 75
   },
   {
    "id": "runner",
    "name": "Table runner",
    "price": 50,
-   "fullDay": 75
+   "evening": 75
   },
   {
    "id": "cloth",
    "name": "Tablecloth",
    "price": 70,
-   "fullDay": 105
+   "evening": 105
   },
   {
    "id": "vase",
    "name": "Vase with faux flowers",
    "price": 60,
-   "fullDay": 90
+   "evening": 90
   },
   {
    "id": "lantern",
    "name": "Lantern with LED candle",
    "price": 40,
-   "fullDay": 60
+   "evening": 60
   },
   {
    "id": "basket",
    "name": "Picnic basket",
    "price": 60,
-   "fullDay": 90
+   "evening": 90
   },
   {
    "id": "parasol",
    "name": "Parasol",
    "price": 200,
-   "fullDay": 300
+   "evening": 300
   }
  ]
 };
