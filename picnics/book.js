@@ -156,6 +156,7 @@
   }
 
   /* Pricing */
+  const depositFor = p => (p.deposit != null ? p.deposit : CONFIG.securityDeposit);
   function calc(){
     const p = pkg(), lines = [], quotes = [];
     let from = false;
@@ -169,7 +170,8 @@
       const amt = x.perPerson ? x.price * state.guests : x.price;
       lines.push({label: x.perPerson ? `${x.name} (${state.guests} × ${money(x.price)})` : x.name, amt, from: x.from});
     });
-    return {lines, quotes, from, total: lines.reduce((s, l) => s + l.amt, 0)};
+    const total = lines.reduce((s, l) => s + l.amt, 0), deposit = depositFor(p);
+    return {lines, quotes, from, total, deposit, grand: total + deposit};
   }
   function update(rerender = true){
     const p = pkg(), c = calc();
@@ -192,8 +194,9 @@
     $("#sumLines").innerHTML = c.lines.map(l => `<li class="${l.incl ? "incl" : ""}"><span>${l.label}</span><span>${l.incl ? "Included" : (l.from ? "from " : "") + money(l.amt)}</span></li>`).join("")
       + c.quotes.map(q => `<li class="q"><span>${q}</span><span>On quote</span></li>`).join("");
     $("#sumTotal").innerHTML = (c.from ? "<small>from</small>" : "") + money(c.total);
-    const bar = $("#barTotal"); if (bar) bar.textContent = (c.from ? "from " : "") + money(c.total);
-    $("#sumDeposit").textContent = money(CONFIG.securityDeposit);
+    const bar = $("#barTotal"); if (bar) bar.textContent = (c.from ? "from " : "") + money(c.grand);
+    $("#sumDeposit").textContent = money(c.deposit);
+    $("#sumGrand").textContent = (c.from ? "from " : "") + money(c.grand);
     paint();
   }
 
@@ -210,7 +213,9 @@
       `*Location:* ${state.place}${val("area") ? " – " + val("area") : ""}`,
       `*Date:* ${fmtDate(dateIn.value)}`, `*Time:* ${state.time} – ${endTime()}`, ``,
       `*Extras:*`, extras.length ? extras.join("\n") : "None", ``,
-      `*Estimated total:* ${c.from ? "from " : ""}${money(c.total)}`, ``,
+      `*Picnic total:* ${c.from ? "from " : ""}${money(c.total)}`,
+      `*Refundable damage deposit:* ${money(c.deposit)}`,
+      `*Total to pay:* ${c.from ? "from " : ""}${money(c.grand)}`, ``,
       `*Name:* ${val("name")}`, `*Phone:* ${val("phone")}`,
       val("email") ? `*Email:* ${val("email")}` : null, val("notes") ? `*Notes:* ${val("notes")}` : null
     ].filter(x => x !== null).join("\n");
