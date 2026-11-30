@@ -61,6 +61,7 @@
     $("#linenChips").innerHTML = p.linen.map(l => ART ? `<button type="button" class="chip vis" data-linen="${l}">${ART.linenIcon(l)}<span>${l === "Both" ? "Runner & tablecloth" : l}</span></button>` : `<button type="button" class="chip" data-linen="${l}">${l}</button>`).join("");
     if (!p.linen.includes(state.linen)) state.linen = p.linen[0];
     $("#linenHint").textContent = id === "handy" ? "The Handy Picnic includes a runner or a tablecloth." : "Want a particular tablecloth colour or style? Add it below.";
+    if (state.time && !timeAllowed(state.time)) state.time = "";
     if (dateIn.value && !isOpen(dateIn.value)) { dateIn.value = ""; state.time = ""; $("#dateHint").textContent = "Big groups need at least 3 working days' notice, so please choose a later date."; }
     else if (!dateIn.value) $("#dateHint").textContent = isBig() ? "Big groups need at least 3 working days' notice." : "";
     renderCal();
@@ -133,7 +134,10 @@
     }
   });
   /* Parks close around sunset, so park picnics have an earlier last start */
-  const timeAllowed = t => !isPark() || toMin(t) <= toMin(CONFIG.parkLastStart || "15:00");
+  /* We pack up by 21:00, so 4-hour picnics start by 17:00 and 3-hour picnics by 18:00 */
+  const DAY_END = toMin(CONFIG.dayEnd || "21:00");
+  const latestFor = () => { const m = DAY_END - pkg().hours * 60; return `${pad(Math.floor(m/60))}:${pad(m % 60)}`; };
+  const timeAllowed = t => toMin(t) + pkg().hours * 60 <= DAY_END && (!isPark() || toMin(t) <= toMin(CONFIG.parkLastStart || "15:00"));
   function paintTimes(){
     $$("#timeChips .chip").forEach(c => {
       c.hidden = !timeAllowed(c.dataset.time);
@@ -141,8 +145,8 @@
     });
     const note = $("#timeNote");
     if (note) note.innerHTML = isPark()
-      ? `Parks close around sunset, so the latest start at a park is <b>${CONFIG.parkLastStart || "15:00"}</b>. Beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`
-      : `Most picnics last 2 to 3 hours. Park picnics start by ${CONFIG.parkLastStart || "15:00"}; beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`;
+      ? `Parks close around sunset, so the latest start at a park is <b>${CONFIG.parkLastStart || "15:00"}</b>. Beaches, homes and venues can start as late as ${latestFor()} for this package.`
+      : `${pkg().name} is ${pkg().hours} hours. Park picnics start by ${CONFIG.parkLastStart || "15:00"}; beaches, homes and venues can start as late as ${latestFor()}, as we pack up by ${CONFIG.dayEnd || "21:00"}.`;
   }
   function endTime(){
     if (!state.time) return "";
@@ -177,7 +181,9 @@
     $('[data-step="time"][data-d="-1"]').disabled = state.extraTime <= 0;
     $('[data-step="time"][data-d="1"]').disabled = state.extraTime >= 4;
     $("#guestHint").textContent = p.min === p.max ? `${p.name} is for ${p.min} guests` : `${guestsTxt(p)} · ${money(p.extraGuest)} per extra guest`;
-    $("#endHint").textContent = state.time ? `Your picnic runs ${state.time}–${endTime()}. We set up before you arrive.` : `${p.name} is ${p.hours} hours. We set up before you arrive.`;
+    const late = state.time && toMin(state.time) + p.hours*60 + state.extraTime*30 > DAY_END;
+    $("#endHint").innerHTML = (state.time ? `Your picnic runs ${state.time}–${endTime()}. We set up before you arrive.` : `${p.name} is ${p.hours} hours. We set up before you arrive.`)
+      + (late ? ` <br>We pack up by ${CONFIG.dayEnd || "21:00"}. Want to stay later? Mention it in your request and we'll arrange to collect everything the next morning, at an extra cost.` : "");
     $("#sumName").textContent = p.name;
     $("#sumDate").textContent = dateIn.value ? fmtDate(dateIn.value) : "Not chosen";
     $("#sumTime").textContent = state.time ? `${state.time}–${endTime()}` : "Not chosen";

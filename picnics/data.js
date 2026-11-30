@@ -32,6 +32,7 @@ window.SITE = {
    "18:00"
   ],
   "parkLastStart": "15:00",
+  "dayEnd": "21:00",
   "blockedDates": [],
   "closedWeekdays": [],
   "securityDeposit": 500,
