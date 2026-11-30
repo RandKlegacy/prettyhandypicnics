@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentals | Pretty Handy Picnics</title>
+<meta name="description" content="Rent our low picnic tables, rugs, cushions and tableware to style your own picnic in Cape Town. Daytime or evening rentals.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">Now booking weekends &nbsp;·&nbsp; Open every day 21 Dec – 3 Jan</div>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Pretty Handy Picnics<small>Making moments pretty</small></a>
+    <nav class="menu" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="packages.html">Packages</a><a href="rentals.html" class=on>Rentals</a><a href="locations.html">Locations</a><a href="gallery.html">Gallery</a><a href="book.html" class="mobile-only">Book now</a></nav>
+    <div class="nav-cta"><a class="btn" href="book.html">Book now</a></div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="#1F2519" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main>
+
+<section class="sec bg-paper" id="rentals">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:56px"><span class="label">Rentals</span><h2>Prefer to style it <em class="i">yourself?</em></h2><p class="lead" style="margin-top:18px">Rent our tables, rugs, cushions and tableware for your own setup. Daytime rentals come back within 6 hours. For evening picnics, keep everything overnight and bring it back the next morning.</p></div>
+    <form class="builder" id="rentForm" novalidate>
+      <div>
+        <div class="field" style="margin-bottom:28px"><span>When is your picnic?</span><div class="chips" id="rLength"><button type="button" class="chip sel" data-v="day">Daytime (6 hours)</button><button type="button" class="chip" data-v="evening">Evening (back next morning)</button></div><p class="hint" id="rLengthHint"></p></div>
+        <div id="rentItems"></div>
+        <label class="field" id="r-date" style="margin-top:20px"><span>Rental date</span><input type="date" id="rDate"><span class="msg">Please choose a date.</span></label>
+        <div class="field" id="r-time" style="margin-top:20px"><span>Collection time</span><div class="chips" id="rTimes"></div><span class="msg">Please choose a collection time.</span><p class="hint" id="rReturnHint"></p></div>
+        <div class="field" style="margin-top:20px"><span>Collection</span><div class="chips" id="rCollect"><button type="button" class="chip sel" data-v="I'll collect">I'll collect</button><button type="button" class="chip" data-v="Please deliver (fee quoted)">Please deliver (fee quoted)</button></div></div>
+        <div class="row2">
+          <label class="field" id="r-name"><span>Your name</span><input id="rName" autocomplete="name"><span class="msg">Please add your name.</span></label>
+          <label class="field" id="r-phone"><span>Cellphone / WhatsApp</span><input id="rPhone" type="tel" autocomplete="tel"><span class="msg">Please add your number.</span></label>
+        </div>
+        <label class="field" style="margin-top:20px"><span>Notes <em>(optional)</em></span><input id="rNotes" placeholder="e.g. delivery suburb, colours you'd like"></label>
+      </div>
+      <aside class="summary" style="background:#fff">
+        <span class="label">Your rental</span>
+        <ul class="lines" id="rentLines"></ul>
+        <div class="total"><span>Rental total</span><b id="rentTotal">R0</b></div>
+        <div class="pay"><div><span>Refundable damage deposit</span><strong id="rentDeposit"></strong></div><div><span>Pay in full once we confirm</span></div></div>
+        <button class="btn full" type="submit">Send rental request</button>
+        <p class="sum-note" id="rentMsg">Add at least one item to send a request.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="index.html">Pretty Handy Picnics<small>Making moments pretty</small></a><p>Styled picnics for every occasion across Cape Town. We set the table. You make the memories.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="packages.html">Packages</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="locations.html">Locations</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="https://wa.me/27768807607" target="_blank" rel="noopener">WhatsApp 076 880 7607</a></li><li><a href="mailto:prettyhandypicnics@gmail.com">prettyhandypicnics@gmail.com</a></li><li>Cape Town</li><li><a href="book.html">Book your picnic</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© <span class="yr"></span> Pretty Handy Picnics</span><span>Food &amp; drinks not included in packages</span></div>
+  </div>
+</footer>
+
+<script src="data.js"></script><script src="site.js"></script><script src="rent.js"></script>
+</body>
+</html>

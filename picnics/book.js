@@ -142,7 +142,7 @@
     const note = $("#timeNote");
     if (note) note.innerHTML = isPark()
       ? `Parks close around sunset, so the latest start at a park is <b>${CONFIG.parkLastStart || "15:00"}</b>. Beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`
-      : `Picnics run about 3 hours (4 hours for Luxe and up). Park picnics start by ${CONFIG.parkLastStart || "15:00"}; beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`;
+      : `Most picnics last 2 to 3 hours. Park picnics start by ${CONFIG.parkLastStart || "15:00"}; beaches, homes and venues can start as late as ${CONFIG.startTimes[CONFIG.startTimes.length - 1]}.`;
   }
   function endTime(){
     if (!state.time) return "";

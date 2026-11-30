@@ -28,7 +28,7 @@
     $$("#rTimes .chip").forEach(c => { c.hidden = !timeOK(c.dataset.t); c.classList.toggle("sel", c.dataset.t === rent.time); });
     $("#rLengthHint").innerHTML = full()
       ? `Collect from ${EVE_FROM}, enjoy your evening, and bring everything back by <b>${BACK} the next morning</b>. Because the pieces stay with you overnight, evening rentals cost a little more.`
-      : `Collect in the morning or early afternoon and bring everything back within <b>${HOURS} hours</b>, the same day. That's time to set up, enjoy your picnic and pack up. Picnicking in the evening? Choose <b>Evening</b>.`;
+      : `Collect in the morning (by ${latestShort}) and bring everything back within <b>${HOURS} hours</b>, the same day. That's time to set up, enjoy your picnic and pack up. Picnicking in the evening? Choose <b>Evening</b>.`;
     $("#rReturnHint").innerHTML = rent.time
       ? `Please return everything by <b>${returnBy()}</b>. Late returns are ${money(LATE)} per hour.`
       : (full() ? `Evening collections are from ${EVE_FROM}.` : `Latest daytime collection is ${latestShort}.`);

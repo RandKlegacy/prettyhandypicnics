@@ -1,7 +1,25 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "destination": "/picnics/", "permanent": false },
-    { "source": "/:page(index|how-it-works|packages|add-ons|locations|gallery|reviews|book).html", "destination": "/picnics/:page.html", "permanent": true }
+    {
+      "source": "/",
+      "destination": "/picnics/",
+      "permanent": false
+    },
+    {
+      "source": "/picnics/add-ons.html",
+      "destination": "/picnics/rentals.html",
+      "permanent": true
+    },
+    {
+      "source": "/add-ons.html",
+      "destination": "/picnics/rentals.html",
+      "permanent": true
+    },
+    {
+      "source": "/:page(index|how-it-works|packages|locations|gallery|reviews|book).html",
+      "destination": "/picnics/:page.html",
+      "permanent": true
+    }
   ]
 }
