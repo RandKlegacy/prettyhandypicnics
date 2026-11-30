@@ -42,7 +42,7 @@ window.SITE = {
   "rentalLateFee": 100,
   "rentalCollectTimes": ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"],
   "rentalEveningReturn": "09:00",
-  "rentalEveningCollectFrom": "13:00",
+  "rentalEveningCollectFrom": "17:00",
   "rentalDayLatestCollect": "12:00",
   "southTravelFee": 200
  },
