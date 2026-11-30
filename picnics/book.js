@@ -149,8 +149,6 @@
     const p = pkg(), lines = [], quotes = [];
     let from = false;
     lines.push({label:`${p.name} · ${state.guests} guests`, amt: priceFor(p, state.guests)});
-    if ($("#occasion").value === "Proposal") lines.push({label:"Marry Me sign (or your own words)", amt:0, incl:true});
-    if ($("#occasion").value === "Engagement / anniversary") lines.push({label:"Personalised sign", amt:0, incl:true});
     if ((SITE.SOUTH || []).includes(state.place)) lines.push({label:"Travel fee", amt: CONFIG.southTravelFee});
     if (state.extraTime) lines.push({label:`Extra time (${timeLabel(state.extraTime).slice(1)})`, amt: timeCost(state.extraTime)});
     EXTRAS.forEach(x => {
