@@ -376,3 +376,4 @@ details p{color:var(--muted);margin:12px 0 0}
 .chip.vis{flex-direction:column;gap:6px;padding:12px 12px 10px;min-width:98px;justify-content:center;text-align:center}
 .chip.vis svg{color:var(--olive);display:block}
 .chip.vis.sel svg{color:#fff}
+.srow small b{display:inline;color:var(--ink);font-weight:600;font-size:inherit;font-family:inherit}

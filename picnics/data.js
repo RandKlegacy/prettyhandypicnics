@@ -444,48 +444,57 @@ window.SITE = {
   {
    "id": "rug",
    "name": "Picnic rug",
-   "price": 80
+   "price": 80,
+   "fullDay": 120
   },
   {
    "id": "cushion",
    "name": "Floor cushion",
-   "price": 40
+   "price": 40,
+   "fullDay": 60
   },
   {
    "id": "setting",
    "name": "Place setting",
    "note": "Plates, cutlery, placemat and glass",
-   "price": 50
+   "price": 50,
+   "fullDay": 75
   },
   {
    "id": "runner",
    "name": "Table runner",
-   "price": 50
+   "price": 50,
+   "fullDay": 75
   },
   {
    "id": "cloth",
    "name": "Tablecloth",
-   "price": 70
+   "price": 70,
+   "fullDay": 105
   },
   {
    "id": "vase",
    "name": "Vase with faux flowers",
-   "price": 60
+   "price": 60,
+   "fullDay": 90
   },
   {
    "id": "lantern",
    "name": "Lantern with LED candle",
-   "price": 40
+   "price": 40,
+   "fullDay": 60
   },
   {
    "id": "basket",
    "name": "Picnic basket",
-   "price": 60
+   "price": 60,
+   "fullDay": 90
   },
   {
    "id": "parasol",
    "name": "Parasol",
-   "price": 200
+   "price": 200,
+   "fullDay": 300
   }
  ]
 };

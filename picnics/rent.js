@@ -10,13 +10,13 @@
   const timeOK = t => full() || t <= latestShort;
   const returnBy = () => !rent.time ? "" : full() ? `${BACK} the next morning` : `${addH(rent.time, HOURS)} the same day`;
 
-  const renderItems = () => $("#rentItems").innerHTML = R.map(r => `<div class="srow"><div><b>${r.name}</b><small>${r.note ? r.note + " · " : ""}${r.fullDay ? `${money(r.price)} for ${HOURS} hours · ${money(r.fullDay)} full day` : `${money(r.price)} for ${HOURS} hours or a full day`}</small></div>
+  const renderItems = () => $("#rentItems").innerHTML = R.map(r => `<div class="srow"><div><b>${r.name}</b><small>${r.note ? r.note + " · " : ""}${full() ? `${HOURS} hours ${money(r.price)} · <b>Full day ${money(r.fullDay || r.price)}</b>` : `<b>${HOURS} hours ${money(r.price)}</b> · Full day ${money(r.fullDay || r.price)}`}</small></div>
     <div class="stepper" style="background:#fff"><button type="button" data-r="${r.id}" data-d="-1" aria-label="Remove one">−</button><output id="rq-${r.id}">0</output><button type="button" data-r="${r.id}" data-d="1" aria-label="Add one">+</button></div></div>`).join("");
   renderItems();
   $("#rTimes").innerHTML = TIMES.map(t => `<button type="button" class="chip" data-t="${t}">${t}</button>`).join("");
 
   $("#rentItems").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rent.qty[b.dataset.r] = Math.max(0, Math.min(20, (rent.qty[b.dataset.r]||0) + Number(b.dataset.d))); upd(); });
-  $("#rLength").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; rent.length = c.dataset.v; if (rent.time && !timeOK(rent.time)) rent.time = ""; upd(); });
+  $("#rLength").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; rent.length = c.dataset.v; if (rent.time && !timeOK(rent.time)) rent.time = ""; renderItems(); upd(); });
   $("#rTimes").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c || c.hidden) return; rent.time = c.dataset.t; $("#r-time").classList.remove("err"); upd(); });
   $("#rCollect").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; rent.collect = c.dataset.v; $$("#rCollect .chip").forEach(x => x.classList.toggle("sel", x === c)); });
   const rDate = $("#rDate"); rDate.min = iso(addDays(1)); rDate.max = iso(addDays(C.maxAdvanceDays));
