@@ -473,3 +473,7 @@ body{background:var(--paper)}
 .sec + .scenes-sec{padding-top:10px}
 .scenes{margin-top:40px}
 @media(max-width:600px){.sec{padding:64px 0}}
+.masonry.gal6{gap:24px}
+.masonry.gal6 button{border-radius:16px}
+.masonry.gal6 button:nth-child(-n+3){border-radius:200px 200px 16px 16px}
+@media(max-width:700px){.masonry.gal6{grid-template-columns:repeat(2,1fr);gap:14px}.masonry.gal6 button:nth-child(-n+3){border-radius:16px}}
