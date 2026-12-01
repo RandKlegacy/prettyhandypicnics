@@ -468,3 +468,8 @@ body{background:var(--paper)}
 .bg-paper{background:#FBF5F1}
 @media(max-width:900px){.scenes,.pkg-cards{grid-template-columns:1fr}.scenes img,.scenes a:nth-child(2) img{height:340px}.scenes{gap:36px}}
 @media(max-width:600px){.brand-logo{width:42px;height:42px}.brand{gap:9px}}
+.sec{padding:90px 0}
+.sec.tight{padding:64px 0}
+.sec + .scenes-sec{padding-top:10px}
+.scenes{margin-top:40px}
+@media(max-width:600px){.sec{padding:64px 0}}
