@@ -64,7 +64,21 @@
       <div class="grp">Quoted separately</div>
       <div id="extrasQuoted"></div>
     </div>
-    <div class="bstep"><div class="bstep-h"><i>05</i><h3>Your details</h3></div>
+    <div class="bstep" id="foodCard"><div class="bstep-h"><i>05</i><h3>Food</h3><em>Optional</em></div>
+      <p class="hint" style="margin:-14px 0 14px">Bring your own favourites, or let us set your table with food picked up fresh from Woolworths on the day. Priced per guest.</p>
+      <div id="foodTiers"></div>
+      <details class="more" id="foodMore"><summary>Build your own spread</summary>
+        <p class="hint" style="margin-top:16px">Pick any items, on their own or on top of a menu. Each is priced per guest.</p>
+        <div id="foodItems"></div>
+      </details>
+      <p class="hint" id="foodHint"></p>
+    </div>
+    <div class="bstep" id="touchCard"><div class="bstep-h"><i>06</i><h3>Personal touches</h3><em>Quoted separately</em></div>
+      <p class="hint" style="margin:-14px 0 14px">The little things that make it theirs. Tell us what you have in mind, and we'll source, wrap and set it all out for you.</p>
+      <div id="touchList"></div>
+      <label class="field" style="margin-top:18px"><span>Tell us your idea <em>(optional)</em></span><textarea id="touchIdea" rows="3" placeholder="e.g. a gift bag for each bridesmaid with her name on it, in sage and blush"></textarea></label>
+    </div>
+    <div class="bstep"><div class="bstep-h"><i>07</i><h3>Your details</h3></div>
       <div class="row2" style="margin-top:-20px">
         <label class="field" id="f-name"><span>Your name</span><input id="name" autocomplete="name"><span class="msg">Please add your name.</span></label>
         <label class="field" id="f-phone"><span>Cellphone / WhatsApp</span><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 082 123 4567"><span class="msg">Please add a number we can reach you on.</span></label>
@@ -101,7 +115,7 @@
       <div><h4>Explore</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="packages.html">Packages</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="locations.html">Locations</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="https://wa.me/27768807607" target="_blank" rel="noopener">WhatsApp 076 880 7607</a></li><li><a href="mailto:prettyhandypicnics@gmail.com">prettyhandypicnics@gmail.com</a></li><li>Cape Town</li><li><a href="book.html">Book your picnic</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span class="yr"></span> Pretty Handy Picnics</span><span>Food &amp; drinks not included in packages</span></div>
+    <div class="foot-bot"><span>© <span class="yr"></span> Pretty Handy Picnics</span><span>Food is optional: add a menu or bring your own</span></div>
   </div>
 </footer>
 <div class="mobile-bar" id="mobileBar"><div><small>Total to pay</small><b id="barTotal"></b></div><a class="btn" href="#summary">Review &amp; send</a></div>

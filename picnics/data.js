@@ -294,12 +294,6 @@ window.SITE = {
    "note": "From our partner baker"
   },
   {
-   "id": "grazing",
-   "name": "Grazing platter",
-   "quote": true,
-   "note": "Cheese, crackers, fruit and bite-sized snacks"
-  },
-  {
    "id": "photo",
    "name": "Professional photographer",
    "quote": true,
@@ -505,5 +499,452 @@ window.SITE = {
    "price": 200,
    "evening": 300
   }
+ ],
+ "FOOD": {
+ "noticeHours": 48,
+ "tiers": [
+  {
+   "id": "sweet",
+   "name": "Sweet & Simple",
+   "price": 170,
+   "desc": "Butter croissants, mini vanilla caramel cupcakes, fresh strawberries and sparkling grape juice"
+  },
+  {
+   "id": "grazing",
+   "name": "Classic Grazing",
+   "price": 290,
+   "desc": "A cheese selection, crackers, salami sticks, feta & herb dip, strawberries, grapes and sparkling grape juice"
+  },
+  {
+   "id": "deluxe",
+   "name": "Deluxe Spread",
+   "price": 530,
+   "desc": "Everything in Classic Grazing, plus mini cupcakes, BBQ chicken kebabs, quiche and a Greek salad"
+  }
+ ],
+ "groups": [
+  {
+   "group": "Pastries",
+   "items": [
+    {
+     "id": "butter-croissants",
+     "name": "Butter croissants",
+     "price": 60
+    },
+    {
+     "id": "butter-scones",
+     "name": "Butter scones",
+     "price": 45
+    },
+    {
+     "id": "carrot-pecan-muffins",
+     "name": "Carrot & pecan muffins",
+     "price": 40
+    },
+    {
+     "id": "mini-danish-pastries",
+     "name": "Mini Danish pastries",
+     "price": 30
+    }
+   ]
+  },
+  {
+   "group": "Sweet treats",
+   "items": [
+    {
+     "id": "mini-vanilla-caramel-cupcakes",
+     "name": "Mini vanilla caramel cupcakes",
+     "price": 30
+    },
+    {
+     "id": "mini-assorted-cupcakes",
+     "name": "Mini assorted cupcakes",
+     "price": 30
+    },
+    {
+     "id": "mini-chocolate-cupcakes",
+     "name": "Mini chocolate cupcakes",
+     "price": 30
+    },
+    {
+     "id": "mini-party-cupcakes",
+     "name": "Mini party cupcakes",
+     "price": 25
+    },
+    {
+     "id": "chocolate-caramel-hidden-centre-cupcakes",
+     "name": "Chocolate caramel hidden-centre cupcakes",
+     "price": 40
+    },
+    {
+     "id": "teatime-sweet-treats-box",
+     "name": "Teatime sweet treats box",
+     "price": 40
+    },
+    {
+     "id": "triple-chocolate-brownies",
+     "name": "Triple chocolate brownies",
+     "price": 45
+    },
+    {
+     "id": "chocolate-brownie-slices",
+     "name": "Chocolate brownie slices",
+     "price": 25
+    },
+    {
+     "id": "chocolate-caramel-mini-teacakes",
+     "name": "Chocolate & caramel mini teacakes",
+     "price": 35
+    },
+    {
+     "id": "vanilla-sprinkle-cakesicles",
+     "name": "Vanilla sprinkle cakesicles",
+     "price": 45
+    },
+    {
+     "id": "mini-doughnuts",
+     "name": "Mini doughnuts",
+     "price": 20
+    },
+    {
+     "id": "doughnut-pops",
+     "name": "Doughnut pops",
+     "price": 15
+    },
+    {
+     "id": "mini-koeksisters",
+     "name": "Mini koeksisters",
+     "price": 30
+    },
+    {
+     "id": "koesisters",
+     "name": "Koesisters",
+     "price": 30
+    },
+    {
+     "id": "milk-tart",
+     "name": "Milk tart",
+     "price": 25
+    },
+    {
+     "id": "portuguese-custard-tarts",
+     "name": "Portuguese custard tarts",
+     "price": 30
+    },
+    {
+     "id": "lemon-swirl-cheesecake",
+     "name": "Lemon swirl cheesecake",
+     "price": 35
+    },
+    {
+     "id": "mini-vanilla-dream-gift-cake",
+     "name": "Mini vanilla dream gift cake",
+     "price": 45
+    },
+    {
+     "id": "mini-raspberry-rose-pistachio-cake",
+     "name": "Mini raspberry, rose & pistachio cake",
+     "price": 45
+    },
+    {
+     "id": "salted-caramels",
+     "name": "Salted caramels",
+     "price": 25
+    },
+    {
+     "id": "rose-turkish-delight",
+     "name": "Rose Turkish delight",
+     "price": 30
+    }
+   ]
+  },
+  {
+   "group": "Savoury bites",
+   "items": [
+    {
+     "id": "mini-beef-sausage-rolls",
+     "name": "Mini beef sausage rolls",
+     "price": 25
+    },
+    {
+     "id": "beef-samoosas",
+     "name": "Beef samoosas",
+     "price": 30
+    },
+    {
+     "id": "chicken-samoosas",
+     "name": "Chicken samoosas",
+     "price": 30
+    },
+    {
+     "id": "vegetable-samoosas",
+     "name": "Vegetable samoosas",
+     "price": 30
+    },
+    {
+     "id": "mini-chicken-pies",
+     "name": "Mini chicken pies",
+     "price": 30
+    },
+    {
+     "id": "vegetable-spring-rolls",
+     "name": "Vegetable spring rolls",
+     "price": 40
+    },
+    {
+     "id": "caprese-pizza-bites",
+     "name": "Caprese pizza bites",
+     "price": 30
+    },
+    {
+     "id": "bbq-chicken-pancakes",
+     "name": "BBQ chicken pancakes",
+     "price": 30
+    },
+    {
+     "id": "bbq-chicken-sliders",
+     "name": "BBQ chicken sliders",
+     "price": 40
+    },
+    {
+     "id": "party-foods-selection",
+     "name": "Party foods selection",
+     "price": 40
+    },
+    {
+     "id": "party-poultry-selection",
+     "name": "Party poultry selection",
+     "price": 60
+    },
+    {
+     "id": "mini-quiche-lorraine",
+     "name": "Mini quiche Lorraine",
+     "price": 50
+    },
+    {
+     "id": "quiche-lorraine-or-spinach-feta",
+     "name": "Quiche (Lorraine or spinach & feta)",
+     "price": 70
+    },
+    {
+     "id": "bbq-chicken-mini-kebabs",
+     "name": "BBQ chicken mini kebabs",
+     "price": 95
+    },
+    {
+     "id": "bbq-chicken-mini-fillets",
+     "name": "BBQ chicken mini fillets",
+     "price": 75
+    },
+    {
+     "id": "sweet-chilli-chicken-mini-fillets",
+     "name": "Sweet chilli chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "sesame-crusted-chicken-strips",
+     "name": "Sesame crusted chicken strips",
+     "price": 75
+    },
+    {
+     "id": "smoky-bbq-chicken-wings",
+     "name": "Smoky BBQ chicken wings",
+     "price": 95
+    },
+    {
+     "id": "chicken-frikkadels",
+     "name": "Chicken frikkadels",
+     "price": 90
+    },
+    {
+     "id": "beef-chutney-frikkadels",
+     "name": "Beef & chutney frikkadels",
+     "price": 90
+    },
+    {
+     "id": "chicken-nuggets",
+     "name": "Chicken nuggets",
+     "price": 85
+    },
+    {
+     "id": "sliced-bbq-chicken-breast",
+     "name": "Sliced BBQ chicken breast",
+     "price": 35
+    },
+    {
+     "id": "sliced-spicy-chicken-breast",
+     "name": "Sliced spicy chicken breast",
+     "price": 35
+    },
+    {
+     "id": "falafel",
+     "name": "Falafel",
+     "price": 50
+    }
+   ]
+  },
+  {
+   "group": "Cheese, deli & dips",
+   "items": [
+    {
+     "id": "cheese-favourites-selection",
+     "name": "Cheese favourites selection",
+     "price": 60
+    },
+    {
+     "id": "salted-crackers",
+     "name": "Salted crackers",
+     "price": 25
+    },
+    {
+     "id": "water-biscuits",
+     "name": "Water biscuits",
+     "price": 30
+    },
+    {
+     "id": "three-cheese-pastry-straws",
+     "name": "Three cheese pastry straws",
+     "price": 60
+    },
+    {
+     "id": "smoked-salami-sticks",
+     "name": "Smoked salami sticks",
+     "price": 70
+    },
+    {
+     "id": "salami-selection",
+     "name": "Salami selection",
+     "price": 45
+    },
+    {
+     "id": "prawn-cocktail",
+     "name": "Prawn cocktail",
+     "price": 85
+    },
+    {
+     "id": "feta-herb-dip",
+     "name": "Feta & herb dip",
+     "price": 30
+    },
+    {
+     "id": "tzatziki",
+     "name": "Tzatziki",
+     "price": 30
+    },
+    {
+     "id": "hummus",
+     "name": "Hummus",
+     "price": 25
+    },
+    {
+     "id": "mini-pita-breads",
+     "name": "Mini pita breads",
+     "price": 15
+    },
+    {
+     "id": "greek-leaf-salad",
+     "name": "Greek leaf salad",
+     "price": 50
+    }
+   ]
+  },
+  {
+   "group": "Fruit",
+   "items": [
+    {
+     "id": "strawberries",
+     "name": "Strawberries",
+     "price": 40
+    },
+    {
+     "id": "raspberries",
+     "name": "Raspberries",
+     "price": 40
+    },
+    {
+     "id": "blueberries",
+     "name": "Blueberries",
+     "price": 30
+    },
+    {
+     "id": "cherries",
+     "name": "Cherries",
+     "price": 40
+    },
+    {
+     "id": "seedless-black-grapes",
+     "name": "Seedless black grapes",
+     "price": 20
+    },
+    {
+     "id": "seedless-red-grapes",
+     "name": "Seedless red grapes",
+     "price": 25
+    },
+    {
+     "id": "picnic-fruit-platter",
+     "name": "Picnic fruit platter",
+     "price": 45
+    }
+   ]
+  },
+  {
+   "group": "Drinks",
+   "items": [
+    {
+     "id": "sparkling-grape-juice-non-alcoholic",
+     "name": "Sparkling grape juice (non-alcoholic)",
+     "price": 40
+    },
+    {
+     "id": "sparkling-flavoured-water",
+     "name": "Sparkling flavoured water",
+     "price": 10
+    }
+   ]
+  }
  ]
+},
+ "TOUCHES": [
+ {
+  "id": "card",
+  "name": "A personalised card",
+  "note": "Birthday, anniversary, thank-you or graduation. We design it and leave it on their seat."
+ },
+ {
+  "id": "giftbag",
+  "name": "Gift wrapping & gift bags",
+  "note": "Give us your gifts and we'll wrap or bag them in your table colours."
+ },
+ {
+  "id": "favours",
+  "name": "Named gift bags for every guest",
+  "note": "Bridal showers, baby showers and parties. Each guest's name on their bag, filled with gifts we curate or you choose."
+ },
+ {
+  "id": "proposalbox",
+  "name": "\"Will you be my bridesmaid?\" boxes",
+  "note": "A styled box for each of your girls, with a card and little gifts."
+ },
+ {
+  "id": "setgifts",
+  "name": "A gift at every setting",
+  "note": "Send us your gifts in advance and we'll place each one by its owner's name card."
+ },
+ {
+  "id": "crackers",
+  "name": "Christmas crackers",
+  "note": "A cracker at every setting for your festive picnic."
+ },
+ {
+  "id": "bouquet",
+  "name": "A flower bouquet to take home",
+  "note": "A fresh bouquet for the birthday girl, the bride-to-be or your someone special."
+ },
+ {
+  "id": "other",
+  "name": "Something else",
+  "note": "Tell us your idea below. If we can source it, we'll make it happen."
+ }
+]
 };

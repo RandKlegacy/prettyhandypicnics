@@ -4,7 +4,9 @@
   const {CONFIG, PACKAGES, EXTRAS, THEMES, GLASSES, OCCASIONS, PLACES, PRIVATE} = SITE;
   const PARKS = SITE.PARKS || [];
   const isPark = () => PARKS.includes(state.place);
-  const state = {pkg:"pretty", guests:2, extraTime:0, extras:new Set(), theme:"", time:"", linen:"", glass:"", place:""};
+  const state = {pkg:"pretty", guests:2, extraTime:0, extras:new Set(), theme:"", time:"", linen:"", glass:"", place:"", food:"", foodItems:new Set(), touches:new Set()};
+  const FOOD = SITE.FOOD || {tiers:[], groups:[]}, TOUCHES = SITE.TOUCHES || [];
+  const foodItem = id => { for (const g of FOOD.groups) { const f = g.items.find(i => i.id === id); if (f) return f; } };
   const pkg = () => PACKAGES.find(p => p.id === state.pkg);
   const priceFor = (p, g) => p.base + Math.max(0, g - p.min) * p.extraGuest;
   const timeCost = n => Math.floor(n/2)*250 + (n%2)*150;
@@ -83,6 +85,21 @@
     $("#extrasPriced").innerHTML = EXTRAS.filter(x => !x.quote).map(row).join("");
     $("#extrasQuoted").innerHTML = EXTRAS.filter(x => x.quote && (!x.onlyFor || x.onlyFor.includes(p.id))).map(row).join("");
   }
+  /* Food menus, build-your-own items and personal touches */
+  const tierRow = t => `<label class="extra"><input type="radio" name="foodTier" value="${t.id}" ${state.food === t.id ? "checked" : ""}><span class="box round"></span><span class="body"><b>${t.name}</b><small>${t.desc}</small></span><span class="amt">${t.price ? money(t.price) + " pp" : ""}</span></label>`;
+  $("#foodTiers").innerHTML = [{id:"", name:"No food, thanks", desc:"Bring your own favourites or takeaways, and your table will be ready for them", price:0}].concat(FOOD.tiers).map(tierRow).join("");
+  $("#foodItems").innerHTML = FOOD.groups.map(g => `<div class="grp">${g.group}</div>` + g.items.map(i => `<label class="extra"><input type="checkbox" value="${i.id}"><span class="box"></span><span class="body"><b>${i.name}</b></span><span class="amt">${money(i.price)} pp</span></label>`).join("")).join("");
+  $("#touchList").innerHTML = TOUCHES.map(t => `<label class="extra"><input type="checkbox" value="${t.id}"><span class="box"></span><span class="body"><b>${t.name}</b><small>${t.note}</small></span><span class="amt">On quote</span></label>`).join("");
+  $("#foodCard").addEventListener("change", e => {
+    if (e.target.name === "foodTier") state.food = e.target.value;
+    else if (e.target.type === "checkbox") e.target.checked ? state.foodItems.add(e.target.value) : state.foodItems.delete(e.target.value);
+    update(false);
+  });
+  $("#touchCard").addEventListener("change", e => {
+    if (e.target.type !== "checkbox") return;
+    e.target.checked ? state.touches.add(e.target.value) : state.touches.delete(e.target.value);
+    update(false);
+  });
   $("#extrasCard").addEventListener("change", e => {
     if (e.target.type !== "checkbox") return;
     e.target.checked ? state.extras.add(e.target.value) : state.extras.delete(e.target.value);
@@ -170,6 +187,10 @@
       const amt = x.perPerson ? x.price * state.guests : x.price;
       lines.push({label: x.perPerson ? `${x.name} (${state.guests} × ${money(x.price)})` : x.name, amt, from: x.from});
     });
+    const ft = FOOD.tiers.find(t => t.id === state.food);
+    if (ft) lines.push({label:`${ft.name} (${state.guests} × ${money(ft.price)})`, amt: ft.price * state.guests, cat:"food"});
+    state.foodItems.forEach(id => { const f = foodItem(id); if (f) lines.push({label:`${f.name} (${state.guests} × ${money(f.price)})`, amt: f.price * state.guests, cat:"food"}); });
+    TOUCHES.forEach(t => { if (state.touches.has(t.id)) quotes.push(t.name); });
     const total = lines.reduce((s, l) => s + l.amt, 0), deposit = depositFor(p);
     return {lines, quotes, from, total, deposit, grand: total + deposit};
   }
@@ -186,6 +207,10 @@
     const late = state.time && toMin(state.time) + p.hours*60 + state.extraTime*30 > DAY_END;
     $("#endHint").innerHTML = (state.time ? `Your picnic runs ${state.time}–${endTime()}. We set up before you arrive.` : `${p.name} is ${p.hours} hours. We set up before you arrive.`)
       + (late ? ` <br>We pack up by ${CONFIG.dayEnd || "21:00"}. Want to stay later? Mention it in your request and we'll arrange to collect everything the next morning, at an extra cost.` : "");
+    const hasFood = !!state.food || state.foodItems.size > 0;
+    const foodSoon = hasFood && dateIn.value && state.time && (slotTime(dateIn.value, state.time) - new Date()) < (FOOD.noticeHours || 48) * 3600e3;
+    $("#foodHint").innerHTML = foodSoon ? `Food needs at least ${FOOD.noticeHours || 48} hours' notice. For this date, please bring your own, or <a class="link" href="${wa("Hi! Can you still do food for my picnic?")}" target="_blank" rel="noopener">message us</a> and we'll see what we can do.`
+      : (hasFood ? "Items depend on what's in store on the day. If something's unavailable, we'll swap it for something just as good. Let us know about allergies or dietary needs in your notes." : "");
     $("#sumName").textContent = p.name;
     $("#sumDate").textContent = dateIn.value ? fmtDate(dateIn.value) : "Not chosen";
     $("#sumTime").textContent = state.time ? `${state.time}–${endTime()}` : "Not chosen";
@@ -203,7 +228,10 @@
   /* Send */
   function buildMessage(){
     const p = pkg(), c = calc();
-    const extras = c.lines.slice(1).map(l => `• ${l.label}: ${l.incl ? "included" : (l.from ? "from " : "") + money(l.amt)}`).concat(c.quotes.map(q => `• ${q}: please quote`));
+    const touchNames = TOUCHES.filter(t => state.touches.has(t.id)).map(t => t.name);
+    const extras = c.lines.slice(1).filter(l => l.cat !== "food").map(l => `• ${l.label}: ${l.incl ? "included" : (l.from ? "from " : "") + money(l.amt)}`).concat(c.quotes.filter(q => !touchNames.includes(q)).map(q => `• ${q}: please quote`));
+    const food = c.lines.filter(l => l.cat === "food").map(l => `• ${l.label}: ${money(l.amt)}`);
+    const touches = touchNames.map(n => `• ${n}`).concat(val("touchIdea") ? [`• Idea: ${val("touchIdea")}`] : []);
     return [
       `Hi ${CONFIG.brand}! I'd like to book a picnic 🧺`, ``,
       `*Package:* ${p.name}`, `*Guests:* ${state.guests}`,
@@ -213,6 +241,8 @@
       `*Location:* ${state.place}${val("area") ? " – " + val("area") : ""}`,
       `*Date:* ${fmtDate(dateIn.value)}`, `*Time:* ${state.time} – ${endTime()}`, ``,
       `*Extras:*`, extras.length ? extras.join("\n") : "None", ``,
+      `*Food:*`, food.length ? food.join("\n") : "None, we'll bring our own", ``,
+      touches.length ? `*Personal touches (please quote):*\n${touches.join("\n")}\n` : null,
       `*Picnic total:* ${c.from ? "from " : ""}${money(c.total)}`,
       `*Refundable damage deposit:* ${money(c.deposit)}`,
       `*Total to pay:* ${c.from ? "from " : ""}${money(c.grand)}`, ``,
