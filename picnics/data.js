@@ -529,7 +529,7 @@ window.SITE = {
     {
      "id": "smoky-bbq-chicken-wings",
      "name": "Smoky BBQ chicken wings",
-     "price": 65
+     "price": 60
     },
     {
      "id": "bbq-chicken-mini-kebabs",
@@ -549,7 +549,7 @@ window.SITE = {
     {
      "id": "bbq-chicken-mini-fillets",
      "name": "BBQ chicken mini fillets",
-     "price": 75
+     "price": 65
     },
     {
      "id": "peri-peri-chicken-mini-fillets",
@@ -574,12 +574,12 @@ window.SITE = {
     {
      "id": "chicken-frikkadels",
      "name": "Chicken frikkadels",
-     "price": 90
+     "price": 85
     },
     {
      "id": "chicken-nuggets",
      "name": "Chicken nuggets",
-     "price": 85
+     "price": 80
     },
     {
      "id": "bbq-chicken-sliders",
@@ -639,7 +639,7 @@ window.SITE = {
     {
      "id": "beef-chutney-frikkadels",
      "name": "Beef & chutney frikkadels",
-     "price": 90
+     "price": 85
     },
     {
      "id": "beef-mince-curry-vetkoek",
