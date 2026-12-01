@@ -43,12 +43,13 @@
       </div>
     </div>
     <div class="bstep" id="foodCard"><div class="bstep-h"><i>02</i><h3>Food</h3><em>Optional</em></div>
-      <p class="hint" style="margin:-14px 0 14px">Bring your own favourites, or let us set your table with fresh food, chosen and set out on the day. Priced per guest.</p>
-      <div id="foodTiers"></div>
-      <details class="more" id="foodMore"><summary>Build your own spread: wings, sausage rolls, cupcakes &amp; more</summary>
-        <p class="hint" style="margin-top:16px">Pick any items, on their own or on top of a menu. Each is priced per guest.</p>
-        <div id="foodItems"></div>
-      </details>
+      <p class="hint" style="margin:-14px 0 14px">Bring your own favourites, or add a picnic box. Each box is made up for your group size, set out on your table and comes with drinks.</p>
+      <p class="hint" id="foodSize"></p>
+      <div class="grp">Picnic boxes</div>
+      <div id="foodBoxes"></div>
+      <div class="grp">Add a platter</div>
+      <div id="foodPlatters"></div>
+      <label class="field" style="margin-top:18px"><span>Want something different? <em>(optional)</em></span><textarea id="foodIdea" rows="2" placeholder="e.g. no pork, extra wings, or a gluten-free option"></textarea></label>
       <p class="hint" id="foodHint"></p>
     </div>
     <div class="bstep"><div class="bstep-h"><i>03</i><h3>When &amp; where</h3></div>
@@ -102,7 +103,7 @@
     <button type="submit" class="btn full">Send request on WhatsApp</button>
     <p class="sum-note" style="margin-top:12px"><a href="#" class="link" id="emailLink">Or send by email instead</a></p>
     <div class="sent" id="sentMsg">WhatsApp should have opened with your request filled in. Just press <b>send</b> and we'll get back to you.</div>
-    <p class="sum-note">Sending a request doesn't commit you to anything. Food &amp; drinks are not included.</p>
+    <p class="sum-note">Sending a request doesn't commit you to anything. Food is only included if you add a picnic box.</p>
   </aside>
 </form>
 <p class="center muted" style="margin-top:60px">Just want to rent tables or décor? <a class="link" href="rentals.html" style="margin-left:8px">See rentals</a></p>
@@ -115,7 +116,7 @@
       <div><h4>Explore</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="packages.html">Packages</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="locations.html">Locations</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="https://wa.me/27768807607" target="_blank" rel="noopener">WhatsApp 076 880 7607</a></li><li><a href="mailto:prettyhandypicnics@gmail.com">prettyhandypicnics@gmail.com</a></li><li><a href="https://www.instagram.com/prettyandhandy/" target="_blank" rel="noopener">Instagram @prettyandhandy</a></li><li>Cape Town</li><li><a href="book.html">Book your picnic</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span class="yr"></span> Pretty Handy Picnics</span><span>Food is optional: add a menu or bring your own</span></div>
+    <div class="foot-bot"><span>© <span class="yr"></span> Pretty Handy Picnics</span><span>Food is optional: add a picnic box or bring your own</span></div>
   </div>
 </footer>
 <div class="mobile-bar" id="mobileBar"><div><small>Total to pay</small><b id="barTotal"></b></div><a class="btn" href="#summary">Review &amp; send</a></div>

@@ -4,9 +4,10 @@
   const {CONFIG, PACKAGES, EXTRAS, THEMES, GLASSES, OCCASIONS, PLACES, PRIVATE} = SITE;
   const PARKS = SITE.PARKS || [];
   const isPark = () => PARKS.includes(state.place);
-  const state = {pkg:"pretty", guests:2, extraTime:0, extras:new Set(), theme:"", time:"", linen:"", glass:"", place:"", food:"", foodItems:new Set(), touches:new Set()};
-  const FOOD = SITE.FOOD || {tiers:[], groups:[]}, TOUCHES = SITE.TOUCHES || [];
-  const foodItem = id => { for (const g of FOOD.groups) { const f = g.items.find(i => i.id === id); if (f) return f; } };
+  const state = {pkg:"pretty", guests:2, extraTime:0, extras:new Set(), theme:"", time:"", linen:"", glass:"", place:"", foodSel:new Set(), touches:new Set()};
+  const FOOD = SITE.FOOD || {sizes:[], boxes:[]}, TOUCHES = SITE.TOUCHES || [];
+  const foodBox = id => FOOD.boxes.find(b => b.id === id);
+  const foodSize = () => FOOD.sizes.find(z => state.guests <= z.guests) || null;
   const pkg = () => PACKAGES.find(p => p.id === state.pkg);
   const priceFor = (p, g) => p.base + Math.max(0, g - p.min) * p.extraGuest;
   const timeCost = n => Math.floor(n/2)*250 + (n%2)*150;
@@ -86,13 +87,24 @@
     $("#extrasQuoted").innerHTML = EXTRAS.filter(x => x.quote && (!x.onlyFor || x.onlyFor.includes(p.id))).map(row).join("");
   }
   /* Food menus, build-your-own items and personal touches */
-  const tierRow = t => `<label class="extra"><input type="radio" name="foodTier" value="${t.id}" ${state.food === t.id ? "checked" : ""}><span class="box round"></span><span class="body"><b>${t.name}</b><small>${t.desc}</small></span><span class="amt">${t.price ? money(t.price) + " pp" : ""}</span></label>`;
-  $("#foodTiers").innerHTML = [{id:"", name:"No food, thanks", desc:"Bring your own favourites or takeaways, and your table will be ready for them", price:0}].concat(FOOD.tiers).map(tierRow).join("");
-  $("#foodItems").innerHTML = FOOD.groups.map(g => `<div class="grp">${g.group}</div>` + g.items.map(i => `<label class="extra"><input type="checkbox" value="${i.id}"><span class="box"></span><span class="body"><b>${i.name}</b>${i.perBottle ? `<small>One bottle for every ${i.perBottle} guests</small>` : ""}</span><span class="amt">${i.perBottle ? money(i.price) + " a bottle" : money(i.price) + " pp"}</span></label>`).join("")).join("");
+  const boxRow = b => `<div class="extra-wrap"><label class="extra"><input type="checkbox" value="${b.id}"><span class="box"></span><span class="body"><b>${b.name}</b><small>${b.blurb}</small></span><span class="amt" data-price="${b.id}"></span></label><details class="inside"><summary>What's inside</summary><ul data-items="${b.id}"></ul></details></div>`;
+  $("#foodBoxes").innerHTML = FOOD.boxes.filter(b => b.kind === "box").map(boxRow).join("");
+  $("#foodPlatters").innerHTML = FOOD.boxes.filter(b => b.kind === "platter").map(boxRow).join("");
+  function paintFood(){
+    const z = foodSize();
+    $("#foodSize").innerHTML = z ? `Sized for your group of ${state.guests}: <b>${z.label}</b> (serves up to ${z.guests}). Picnic boxes include drinks.` : `For groups of more than ${FOOD.sizes[FOOD.sizes.length-1].guests}, we'll make up your boxes to suit and send you a quote.`;
+    FOOD.boxes.forEach(b => {
+      const s = z && b.sizes[z.id];
+      $(`[data-price="${b.id}"]`).textContent = s ? money(s.price) : "On quote";
+      const big = FOOD.sizes[FOOD.sizes.length-1].id;
+      const items = (s || b.sizes[big]).items.slice();
+      if (b.kind === "box") items.push(FOOD.drinkNote);
+      $(`[data-items="${b.id}"]`).innerHTML = (s ? "" : `<li><i>Our largest size, shown as a guide:</i></li>`) + items.map(i => `<li>${i}</li>`).join("");
+    });
+  }
   $("#touchList").innerHTML = TOUCHES.map(t => `<label class="extra"><input type="checkbox" value="${t.id}"><span class="box"></span><span class="body"><b>${t.name}</b><small>${t.note}</small></span><span class="amt">On quote</span></label>`).join("");
   $("#foodCard").addEventListener("change", e => {
-    if (e.target.name === "foodTier") state.food = e.target.value;
-    else if (e.target.type === "checkbox") e.target.checked ? state.foodItems.add(e.target.value) : state.foodItems.delete(e.target.value);
+    if (e.target.type === "checkbox") e.target.checked ? state.foodSel.add(e.target.value) : state.foodSel.delete(e.target.value);
     update(false);
   });
   $("#touchCard").addEventListener("change", e => {
@@ -187,12 +199,12 @@
       const amt = x.perPerson ? x.price * state.guests : x.price;
       lines.push({label: x.perPerson ? `${x.name} (${state.guests} × ${money(x.price)})` : x.name, amt, from: x.from});
     });
-    const ft = FOOD.tiers.find(t => t.id === state.food);
-    if (ft) lines.push({label:`${ft.name} (${state.guests} × ${money(ft.price)})`, amt: ft.price * state.guests, cat:"food"});
-    state.foodItems.forEach(id => {
-      const f = foodItem(id); if (!f) return;
-      if (f.perBottle) { const n = Math.ceil(state.guests / f.perBottle); lines.push({label:`${f.name} (${n} bottle${n > 1 ? "s" : ""} × ${money(f.price)})`, amt: f.price * n, cat:"food"}); }
-      else lines.push({label:`${f.name} (${state.guests} × ${money(f.price)})`, amt: f.price * state.guests, cat:"food"});
+    const fz = foodSize();
+    state.foodSel.forEach(id => {
+      const f = foodBox(id); if (!f) return;
+      const s = fz && f.sizes[fz.id];
+      if (s) lines.push({label:`${f.name} (${fz.label}, serves ${fz.guests})`, amt: s.price, cat:"food"});
+      else quotes.push(`${f.name} for ${state.guests} guests`);
     });
     TOUCHES.forEach(t => { if (state.touches.has(t.id)) quotes.push(t.name); });
     const total = lines.reduce((s, l) => s + l.amt, 0), deposit = depositFor(p);
@@ -211,7 +223,8 @@
     const late = state.time && toMin(state.time) + p.hours*60 + state.extraTime*30 > DAY_END;
     $("#endHint").innerHTML = (state.time ? `Your picnic runs ${state.time}–${endTime()}. We set up before you arrive.` : `${p.name} is ${p.hours} hours. We set up before you arrive.`)
       + (late ? ` <br>We pack up by ${CONFIG.dayEnd || "21:00"}. Want to stay later? Mention it in your request and we'll arrange to collect everything the next morning, at an extra cost.` : "");
-    const hasFood = !!state.food || state.foodItems.size > 0;
+    paintFood();
+    const hasFood = state.foodSel.size > 0;
     const foodSoon = hasFood && dateIn.value && state.time && (slotTime(dateIn.value, state.time) - new Date()) < (FOOD.noticeHours || 48) * 3600e3;
     $("#foodHint").innerHTML = foodSoon ? `Food needs at least ${FOOD.noticeHours || 48} hours' notice. For this date, please bring your own, or <a class="link" href="${wa("Hi! Can you still do food for my picnic?")}" target="_blank" rel="noopener">message us</a> and we'll see what we can do.`
       : (hasFood ? "Items depend on what's in store on the day. If something's unavailable, we'll swap it for something just as good. Let us know about allergies or dietary needs in your notes." : "");
@@ -233,8 +246,9 @@
   function buildMessage(){
     const p = pkg(), c = calc();
     const touchNames = TOUCHES.filter(t => state.touches.has(t.id)).map(t => t.name);
-    const extras = c.lines.slice(1).filter(l => l.cat !== "food").map(l => `• ${l.label}: ${l.incl ? "included" : (l.from ? "from " : "") + money(l.amt)}`).concat(c.quotes.filter(q => !touchNames.includes(q)).map(q => `• ${q}: please quote`));
-    const food = c.lines.filter(l => l.cat === "food").map(l => `• ${l.label}: ${money(l.amt)}`);
+    const foodQ = c.quotes.filter(q => FOOD.boxes.some(b => q.startsWith(b.name + " for ")));
+    const extras = c.lines.slice(1).filter(l => l.cat !== "food").map(l => `• ${l.label}: ${l.incl ? "included" : (l.from ? "from " : "") + money(l.amt)}`).concat(c.quotes.filter(q => !touchNames.includes(q) && !foodQ.includes(q)).map(q => `• ${q}: please quote`));
+    const food = c.lines.filter(l => l.cat === "food").map(l => `• ${l.label}: ${money(l.amt)}`).concat(foodQ.map(q => `• ${q}: please quote`)).concat(val("foodIdea") ? [`• Request: ${val("foodIdea")}`] : []);
     const touches = touchNames.map(n => `• ${n}`).concat(val("touchIdea") ? [`• Idea: ${val("touchIdea")}`] : []);
     return [
       `Hi ${CONFIG.brand}! I'd like to book a picnic 🧺`, ``,
