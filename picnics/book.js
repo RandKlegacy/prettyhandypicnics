@@ -88,7 +88,7 @@
   /* Food menus, build-your-own items and personal touches */
   const tierRow = t => `<label class="extra"><input type="radio" name="foodTier" value="${t.id}" ${state.food === t.id ? "checked" : ""}><span class="box round"></span><span class="body"><b>${t.name}</b><small>${t.desc}</small></span><span class="amt">${t.price ? money(t.price) + " pp" : ""}</span></label>`;
   $("#foodTiers").innerHTML = [{id:"", name:"No food, thanks", desc:"Bring your own favourites or takeaways, and your table will be ready for them", price:0}].concat(FOOD.tiers).map(tierRow).join("");
-  $("#foodItems").innerHTML = FOOD.groups.map(g => `<div class="grp">${g.group}</div>` + g.items.map(i => `<label class="extra"><input type="checkbox" value="${i.id}"><span class="box"></span><span class="body"><b>${i.name}</b></span><span class="amt">${money(i.price)} pp</span></label>`).join("")).join("");
+  $("#foodItems").innerHTML = FOOD.groups.map(g => `<div class="grp">${g.group}</div>` + g.items.map(i => `<label class="extra"><input type="checkbox" value="${i.id}"><span class="box"></span><span class="body"><b>${i.name}</b>${i.perBottle ? `<small>One bottle for every ${i.perBottle} guests</small>` : ""}</span><span class="amt">${i.perBottle ? money(i.price) + " a bottle" : money(i.price) + " pp"}</span></label>`).join("")).join("");
   $("#touchList").innerHTML = TOUCHES.map(t => `<label class="extra"><input type="checkbox" value="${t.id}"><span class="box"></span><span class="body"><b>${t.name}</b><small>${t.note}</small></span><span class="amt">On quote</span></label>`).join("");
   $("#foodCard").addEventListener("change", e => {
     if (e.target.name === "foodTier") state.food = e.target.value;
@@ -189,7 +189,11 @@
     });
     const ft = FOOD.tiers.find(t => t.id === state.food);
     if (ft) lines.push({label:`${ft.name} (${state.guests} × ${money(ft.price)})`, amt: ft.price * state.guests, cat:"food"});
-    state.foodItems.forEach(id => { const f = foodItem(id); if (f) lines.push({label:`${f.name} (${state.guests} × ${money(f.price)})`, amt: f.price * state.guests, cat:"food"}); });
+    state.foodItems.forEach(id => {
+      const f = foodItem(id); if (!f) return;
+      if (f.perBottle) { const n = Math.ceil(state.guests / f.perBottle); lines.push({label:`${f.name} (${n} bottle${n > 1 ? "s" : ""} × ${money(f.price)})`, amt: f.price * n, cat:"food"}); }
+      else lines.push({label:`${f.name} (${state.guests} × ${money(f.price)})`, amt: f.price * state.guests, cat:"food"});
+    });
     TOUCHES.forEach(t => { if (state.touches.has(t.id)) quotes.push(t.name); });
     const total = lines.reduce((s, l) => s + l.amt, 0), deposit = depositFor(p);
     return {lines, quotes, from, total, deposit, grand: total + deposit};

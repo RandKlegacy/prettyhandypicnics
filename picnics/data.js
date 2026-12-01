@@ -938,13 +938,15 @@ window.SITE = {
    "items": [
     {
      "id": "sparkling-grape-juice-non-alcoholic",
-     "name": "Sparkling grape juice (non-alcoholic)",
-     "price": 40
+     "name": "Sparkling grape juice (non-alcoholic, 750ml)",
+     "price": 115,
+     "perBottle": 2
     },
     {
      "id": "sparkling-flavoured-water",
-     "name": "Sparkling flavoured water",
-     "price": 10
+     "name": "Sparkling flavoured water (1.5L)",
+     "price": 30,
+     "perBottle": 2
     }
    ]
   }
