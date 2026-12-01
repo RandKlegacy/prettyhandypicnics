@@ -518,11 +518,246 @@ window.SITE = {
   {
    "id": "deluxe",
    "name": "Deluxe Spread",
-   "price": 530,
-   "desc": "Everything in Classic Grazing, plus mini cupcakes, BBQ chicken kebabs, quiche and a Greek salad"
+   "price": 410,
+   "desc": "Cheese, crackers, salami and feta dip, plus a chicken platter, mini sausage rolls, chicken samoosas, mini cupcakes, strawberries, grapes and sparkling grape juice"
   }
  ],
  "groups": [
+  {
+   "group": "Chicken",
+   "items": [
+    {
+     "id": "smoky-bbq-chicken-wings",
+     "name": "Smoky BBQ chicken wings",
+     "price": 65
+    },
+    {
+     "id": "bbq-chicken-mini-kebabs",
+     "name": "BBQ chicken mini kebabs",
+     "price": 65
+    },
+    {
+     "id": "bbq-chicken-kebabs",
+     "name": "BBQ chicken kebabs",
+     "price": 60
+    },
+    {
+     "id": "party-poultry-selection",
+     "name": "Party poultry selection",
+     "price": 60
+    },
+    {
+     "id": "bbq-chicken-mini-fillets",
+     "name": "BBQ chicken mini fillets",
+     "price": 75
+    },
+    {
+     "id": "peri-peri-chicken-mini-fillets",
+     "name": "Peri peri chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "moroccan-chicken-mini-fillets",
+     "name": "Moroccan chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "sweet-chilli-chicken-mini-fillets",
+     "name": "Sweet chilli chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "sesame-crusted-chicken-strips",
+     "name": "Sesame crusted chicken strips",
+     "price": 75
+    },
+    {
+     "id": "chicken-frikkadels",
+     "name": "Chicken frikkadels",
+     "price": 90
+    },
+    {
+     "id": "chicken-nuggets",
+     "name": "Chicken nuggets",
+     "price": 85
+    },
+    {
+     "id": "bbq-chicken-sliders",
+     "name": "BBQ chicken sliders",
+     "price": 40
+    },
+    {
+     "id": "bbq-chicken-pancakes",
+     "name": "BBQ chicken pancakes",
+     "price": 30
+    },
+    {
+     "id": "chicken-samoosas",
+     "name": "Chicken samoosas",
+     "price": 30
+    },
+    {
+     "id": "chicken-spring-rolls",
+     "name": "Chicken spring rolls",
+     "price": 40
+    },
+    {
+     "id": "mini-chicken-pies",
+     "name": "Mini chicken pies",
+     "price": 30
+    },
+    {
+     "id": "sliced-bbq-chicken-breast",
+     "name": "Sliced BBQ chicken breast",
+     "price": 35
+    },
+    {
+     "id": "sliced-spicy-chicken-breast",
+     "name": "Sliced spicy chicken breast",
+     "price": 35
+    }
+   ]
+  },
+  {
+   "group": "Beef, lamb & seafood",
+   "items": [
+    {
+     "id": "mini-beef-sausage-rolls",
+     "name": "Mini beef sausage rolls",
+     "price": 25
+    },
+    {
+     "id": "beef-samoosas",
+     "name": "Beef samoosas",
+     "price": 30
+    },
+    {
+     "id": "lamb-samoosas",
+     "name": "Lamb samoosas",
+     "price": 30
+    },
+    {
+     "id": "beef-chutney-frikkadels",
+     "name": "Beef & chutney frikkadels",
+     "price": 90
+    },
+    {
+     "id": "beef-mince-curry-vetkoek",
+     "name": "Beef mince curry vetkoek",
+     "price": 30
+    },
+    {
+     "id": "smoked-salami-sticks",
+     "name": "Smoked salami sticks",
+     "price": 70
+    },
+    {
+     "id": "salami-selection",
+     "name": "Salami selection",
+     "price": 45
+    },
+    {
+     "id": "sliced-smoked-salami",
+     "name": "Sliced smoked salami",
+     "price": 40
+    },
+    {
+     "id": "prawn-cocktail",
+     "name": "Prawn cocktail",
+     "price": 85
+    }
+   ]
+  },
+  {
+   "group": "Mixed platters",
+   "items": [
+    {
+     "id": "party-foods-selection",
+     "name": "Party foods selection",
+     "price": 40
+    }
+   ]
+  },
+  {
+   "group": "Vegetarian bites",
+   "items": [
+    {
+     "id": "vegetable-samoosas",
+     "name": "Vegetable samoosas",
+     "price": 30
+    },
+    {
+     "id": "vegetable-spring-rolls",
+     "name": "Vegetable spring rolls",
+     "price": 40
+    },
+    {
+     "id": "caprese-pizza-bites",
+     "name": "Caprese pizza bites",
+     "price": 30
+    },
+    {
+     "id": "mini-quiche-lorraine",
+     "name": "Mini quiche Lorraine",
+     "price": 50
+    },
+    {
+     "id": "quiche-lorraine-or-spinach-feta",
+     "name": "Quiche (Lorraine or spinach & feta)",
+     "price": 70
+    },
+    {
+     "id": "falafel",
+     "name": "Falafel",
+     "price": 50
+    }
+   ]
+  },
+  {
+   "group": "Cheese & dips",
+   "items": [
+    {
+     "id": "cheese-favourites-selection",
+     "name": "Cheese favourites selection",
+     "price": 60
+    },
+    {
+     "id": "salted-crackers",
+     "name": "Salted crackers",
+     "price": 25
+    },
+    {
+     "id": "water-biscuits",
+     "name": "Water biscuits",
+     "price": 30
+    },
+    {
+     "id": "three-cheese-pastry-straws",
+     "name": "Three cheese pastry straws",
+     "price": 60
+    },
+    {
+     "id": "feta-herb-dip",
+     "name": "Feta & herb dip",
+     "price": 30
+    },
+    {
+     "id": "tzatziki",
+     "name": "Tzatziki",
+     "price": 30
+    },
+    {
+     "id": "hummus",
+     "name": "Hummus",
+     "price": 25
+    },
+    {
+     "id": "mini-pita-breads",
+     "name": "Mini pita breads",
+     "price": 15
+    }
+   ]
+  },
   {
    "group": "Pastries",
    "items": [
@@ -655,196 +890,6 @@ window.SITE = {
      "id": "rose-turkish-delight",
      "name": "Rose Turkish delight",
      "price": 30
-    }
-   ]
-  },
-  {
-   "group": "Savoury bites",
-   "items": [
-    {
-     "id": "mini-beef-sausage-rolls",
-     "name": "Mini beef sausage rolls",
-     "price": 25
-    },
-    {
-     "id": "beef-samoosas",
-     "name": "Beef samoosas",
-     "price": 30
-    },
-    {
-     "id": "chicken-samoosas",
-     "name": "Chicken samoosas",
-     "price": 30
-    },
-    {
-     "id": "vegetable-samoosas",
-     "name": "Vegetable samoosas",
-     "price": 30
-    },
-    {
-     "id": "mini-chicken-pies",
-     "name": "Mini chicken pies",
-     "price": 30
-    },
-    {
-     "id": "vegetable-spring-rolls",
-     "name": "Vegetable spring rolls",
-     "price": 40
-    },
-    {
-     "id": "caprese-pizza-bites",
-     "name": "Caprese pizza bites",
-     "price": 30
-    },
-    {
-     "id": "bbq-chicken-pancakes",
-     "name": "BBQ chicken pancakes",
-     "price": 30
-    },
-    {
-     "id": "bbq-chicken-sliders",
-     "name": "BBQ chicken sliders",
-     "price": 40
-    },
-    {
-     "id": "party-foods-selection",
-     "name": "Party foods selection",
-     "price": 40
-    },
-    {
-     "id": "party-poultry-selection",
-     "name": "Party poultry selection",
-     "price": 60
-    },
-    {
-     "id": "mini-quiche-lorraine",
-     "name": "Mini quiche Lorraine",
-     "price": 50
-    },
-    {
-     "id": "quiche-lorraine-or-spinach-feta",
-     "name": "Quiche (Lorraine or spinach & feta)",
-     "price": 70
-    },
-    {
-     "id": "bbq-chicken-mini-kebabs",
-     "name": "BBQ chicken mini kebabs",
-     "price": 95
-    },
-    {
-     "id": "bbq-chicken-mini-fillets",
-     "name": "BBQ chicken mini fillets",
-     "price": 75
-    },
-    {
-     "id": "sweet-chilli-chicken-mini-fillets",
-     "name": "Sweet chilli chicken mini fillets",
-     "price": 65
-    },
-    {
-     "id": "sesame-crusted-chicken-strips",
-     "name": "Sesame crusted chicken strips",
-     "price": 75
-    },
-    {
-     "id": "smoky-bbq-chicken-wings",
-     "name": "Smoky BBQ chicken wings",
-     "price": 95
-    },
-    {
-     "id": "chicken-frikkadels",
-     "name": "Chicken frikkadels",
-     "price": 90
-    },
-    {
-     "id": "beef-chutney-frikkadels",
-     "name": "Beef & chutney frikkadels",
-     "price": 90
-    },
-    {
-     "id": "chicken-nuggets",
-     "name": "Chicken nuggets",
-     "price": 85
-    },
-    {
-     "id": "sliced-bbq-chicken-breast",
-     "name": "Sliced BBQ chicken breast",
-     "price": 35
-    },
-    {
-     "id": "sliced-spicy-chicken-breast",
-     "name": "Sliced spicy chicken breast",
-     "price": 35
-    },
-    {
-     "id": "falafel",
-     "name": "Falafel",
-     "price": 50
-    }
-   ]
-  },
-  {
-   "group": "Cheese, deli & dips",
-   "items": [
-    {
-     "id": "cheese-favourites-selection",
-     "name": "Cheese favourites selection",
-     "price": 60
-    },
-    {
-     "id": "salted-crackers",
-     "name": "Salted crackers",
-     "price": 25
-    },
-    {
-     "id": "water-biscuits",
-     "name": "Water biscuits",
-     "price": 30
-    },
-    {
-     "id": "three-cheese-pastry-straws",
-     "name": "Three cheese pastry straws",
-     "price": 60
-    },
-    {
-     "id": "smoked-salami-sticks",
-     "name": "Smoked salami sticks",
-     "price": 70
-    },
-    {
-     "id": "salami-selection",
-     "name": "Salami selection",
-     "price": 45
-    },
-    {
-     "id": "prawn-cocktail",
-     "name": "Prawn cocktail",
-     "price": 85
-    },
-    {
-     "id": "feta-herb-dip",
-     "name": "Feta & herb dip",
-     "price": 30
-    },
-    {
-     "id": "tzatziki",
-     "name": "Tzatziki",
-     "price": 30
-    },
-    {
-     "id": "hummus",
-     "name": "Hummus",
-     "price": 25
-    },
-    {
-     "id": "mini-pita-breads",
-     "name": "Mini pita breads",
-     "price": 15
-    },
-    {
-     "id": "greek-leaf-salad",
-     "name": "Greek leaf salad",
-     "price": 50
     }
    ]
   },
