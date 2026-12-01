@@ -767,11 +767,6 @@ window.SITE = {
      "price": 60
     },
     {
-     "id": "butter-scones",
-     "name": "Butter scones",
-     "price": 45
-    },
-    {
      "id": "carrot-pecan-muffins",
      "name": "Carrot & pecan muffins",
      "price": 40
