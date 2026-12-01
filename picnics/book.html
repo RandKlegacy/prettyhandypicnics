@@ -42,7 +42,16 @@
         <div class="srow"><div><b>Extra time</b><small>R150 for 30 minutes · R250 per extra hour</small></div><div class="stepper"><button type="button" data-step="time" data-d="-1" aria-label="Less time">−</button><output id="timeOut">None</output><button type="button" data-step="time" data-d="1" aria-label="More time">+</button></div></div>
       </div>
     </div>
-    <div class="bstep"><div class="bstep-h"><i>02</i><h3>When &amp; where</h3></div>
+    <div class="bstep" id="foodCard"><div class="bstep-h"><i>02</i><h3>Food</h3><em>Optional</em></div>
+      <p class="hint" style="margin:-14px 0 14px">Bring your own favourites, or let us set your table with fresh food, chosen and set out on the day. Priced per guest.</p>
+      <div id="foodTiers"></div>
+      <details class="more" id="foodMore"><summary>Build your own spread: wings, sausage rolls, cupcakes &amp; more</summary>
+        <p class="hint" style="margin-top:16px">Pick any items, on their own or on top of a menu. Each is priced per guest.</p>
+        <div id="foodItems"></div>
+      </details>
+      <p class="hint" id="foodHint"></p>
+    </div>
+    <div class="bstep"><div class="bstep-h"><i>03</i><h3>When &amp; where</h3></div>
       <div class="field" id="f-date"><span>Date</span><input type="hidden" id="date"><div class="cal" id="cal"></div><span class="msg">Please choose a date.</span></div>
       <p class="hint" id="dateHint"></p>
       <p class="hint">We take bookings on weekends, and every day from 21 December to 3 January. Need a weekday? <a class="link" href="https://wa.me/27768807607?text=Hi%20Pretty%20Handy%20Picnics!%20I%27d%20like%20to%20ask%20about%20a%20weekday%20picnic." target="_blank" rel="noopener">Message us</a> and we'll try to make a plan.</p>
@@ -50,7 +59,7 @@
       <label class="field" id="f-place"><span>Location</span><select id="place"><option value="">Choose a location…</option></select><span class="msg">Please choose a location.</span></label>
       <label class="field" id="f-area"><span id="areaLabel">Spot details <em>(optional)</em></span><input id="area" placeholder="e.g. near the river, or your street address"><span class="msg">Please add the address.</span></label>
     </div>
-    <div class="bstep"><div class="bstep-h"><i>03</i><h3>Occasion &amp; colours</h3></div>
+    <div class="bstep"><div class="bstep-h"><i>04</i><h3>Occasion &amp; colours</h3></div>
       <label class="field"><span>What are you celebrating?</span><select id="occasion"><option value="">Choose an occasion…</option></select></label>
       <div class="field"><span>Colour theme</span><div class="chips" id="themeChips"></div></div>
       <details class="more"><summary>Table linen, glasses &amp; more (optional)</summary>
@@ -59,19 +68,10 @@
         <label class="field"><span>Colours, tablecloth or details you'd love</span><input id="colours" placeholder="e.g. sage tablecloth, blush napkins, a gold '30' sign"></label>
       </details>
     </div>
-    <div class="bstep" id="extrasCard"><div class="bstep-h"><i>04</i><h3>Add-ons</h3><em>Optional</em></div>
+    <div class="bstep" id="extrasCard"><div class="bstep-h"><i>05</i><h3>Add-ons</h3><em>Optional</em></div>
       <div id="extrasPriced"></div>
       <div class="grp">Quoted separately</div>
       <div id="extrasQuoted"></div>
-    </div>
-    <div class="bstep" id="foodCard"><div class="bstep-h"><i>05</i><h3>Food</h3><em>Optional</em></div>
-      <p class="hint" style="margin:-14px 0 14px">Bring your own favourites, or let us set your table with fresh food, chosen and set out on the day. Priced per guest.</p>
-      <div id="foodTiers"></div>
-      <details class="more" id="foodMore"><summary>Build your own spread: wings, sausage rolls, cupcakes &amp; more</summary>
-        <p class="hint" style="margin-top:16px">Pick any items, on their own or on top of a menu. Each is priced per guest.</p>
-        <div id="foodItems"></div>
-      </details>
-      <p class="hint" id="foodHint"></p>
     </div>
     <div class="bstep" id="touchCard"><div class="bstep-h"><i>06</i><h3>Personal touches</h3><em>Quoted separately</em></div>
       <p class="hint" style="margin:-14px 0 14px">The little things that make it theirs. Tell us what you have in mind, and we'll source, wrap and set it all out for you.</p>
