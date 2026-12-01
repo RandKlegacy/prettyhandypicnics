@@ -383,3 +383,5 @@ details p{color:var(--muted);margin:12px 0 0}
 .chip.vis svg{color:var(--olive);display:block}
 .chip.vis.sel svg{color:#fff}
 .srow small b{display:inline;color:var(--ink);font-weight:600;font-size:inherit;font-family:inherit}
+
+.ti-wrap{max-width:1100px;margin:0 auto;text-align:left;min-height:120px}
