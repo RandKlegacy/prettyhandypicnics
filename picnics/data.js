@@ -392,7 +392,8 @@ window.SITE = {
    "items": [
     "Arderne Gardens (Claremont)",
     "Wynberg Park (Wynberg)",
-    "The Company's Garden (City Centre)"
+    "The Company's Garden (City Centre)",
+    "Green Point Park (Green Point)"
    ]
   },
   {
@@ -425,6 +426,7 @@ window.SITE = {
   "Arderne Gardens (Claremont)",
   "Wynberg Park (Wynberg)",
   "The Company's Garden (City Centre)",
+    "Green Point Park (Green Point)",
   "Camps Bay Beach (Camps Bay)",
   "Clifton 4th Beach (Clifton)",
   "Llandudno Beach (Llandudno)"
@@ -438,6 +440,7 @@ window.SITE = {
   "Arderne Gardens (Claremont)",
   "Wynberg Park (Wynberg)",
   "The Company's Garden (City Centre)",
+    "Green Point Park (Green Point)",
   "Another park or nature reserve"
  ],
  "RENTALS": [
