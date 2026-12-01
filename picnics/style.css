@@ -417,3 +417,14 @@ details p{color:var(--muted);margin:12px 0 0}
 .touch-list b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.2}
 .touch-list span{font-size:.86rem;color:var(--muted)}
 @media(max-width:900px){.menu-grid,.split-touch{grid-template-columns:1fr;gap:30px}}
+
+/* instagram banner */
+.ig-band a{display:block;position:relative;color:var(--ink)}
+.ig-tiles{display:grid;grid-template-columns:repeat(6,1fr)}
+.ig-tiles img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.ig-band a:hover .ig-tiles img{filter:brightness(.92)}
+.ig-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:26px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:300px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.ig-card svg{color:var(--olive)}
+.ig-card b{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
+.ig-card small{color:var(--muted);font-size:.86rem;margin-bottom:10px}
+@media(max-width:700px){.ig-tiles{grid-template-columns:repeat(3,1fr)}.ig-card{padding:24px 26px;min-width:0;width:80%}.ig-card b{font-size:1.6rem}}
