@@ -947,6 +947,42 @@ window.SITE = {
      "name": "Sparkling flavoured water (1.5L)",
      "price": 30,
      "perBottle": 2
+    },
+    {
+     "id": "still-spring-water-1-5l",
+     "name": "Still spring water (1.5L)",
+     "price": 30,
+     "perBottle": 2
+    },
+    {
+     "id": "100-orange-juice-1-5l",
+     "name": "100% orange juice (1.5L)",
+     "price": 110,
+     "perBottle": 2
+    },
+    {
+     "id": "100-apple-juice-1-5l",
+     "name": "100% apple juice (1.5L)",
+     "price": 110,
+     "perBottle": 2
+    },
+    {
+     "id": "100-mango-juice-1-5l",
+     "name": "100% mango juice (1.5L)",
+     "price": 110,
+     "perBottle": 2
+    },
+    {
+     "id": "100-guava-juice-1-5l",
+     "name": "100% guava juice (1.5L)",
+     "price": 110,
+     "perBottle": 2
+    },
+    {
+     "id": "100-litchi-pear-juice-1-5l",
+     "name": "100% litchi & pear juice (1.5L)",
+     "price": 110,
+     "perBottle": 2
     }
    ]
   }
