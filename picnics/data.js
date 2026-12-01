@@ -537,39 +537,19 @@ window.SITE = {
      "price": 65
     },
     {
-     "id": "bbq-chicken-kebabs",
-     "name": "BBQ chicken kebabs",
-     "price": 60
+     "id": "sliced-spicy-chicken-breast",
+     "name": "Sliced spicy chicken breast",
+     "price": 35
     },
     {
-     "id": "party-poultry-selection",
-     "name": "Party poultry selection",
-     "price": 60
+     "id": "sliced-bbq-chicken-breast",
+     "name": "Sliced BBQ chicken breast",
+     "price": 35
     },
     {
      "id": "bbq-chicken-mini-fillets",
      "name": "BBQ chicken mini fillets",
      "price": 65
-    },
-    {
-     "id": "peri-peri-chicken-mini-fillets",
-     "name": "Peri peri chicken mini fillets",
-     "price": 65
-    },
-    {
-     "id": "moroccan-chicken-mini-fillets",
-     "name": "Moroccan chicken mini fillets",
-     "price": 65
-    },
-    {
-     "id": "sweet-chilli-chicken-mini-fillets",
-     "name": "Sweet chilli chicken mini fillets",
-     "price": 65
-    },
-    {
-     "id": "sesame-crusted-chicken-strips",
-     "name": "Sesame crusted chicken strips",
-     "price": 75
     },
     {
      "id": "chicken-frikkadels",
@@ -587,19 +567,9 @@ window.SITE = {
      "price": 40
     },
     {
-     "id": "bbq-chicken-pancakes",
-     "name": "BBQ chicken pancakes",
-     "price": 30
-    },
-    {
      "id": "chicken-samoosas",
      "name": "Chicken samoosas",
      "price": 30
-    },
-    {
-     "id": "chicken-spring-rolls",
-     "name": "Chicken spring rolls",
-     "price": 40
     },
     {
      "id": "mini-chicken-pies",
@@ -607,20 +577,60 @@ window.SITE = {
      "price": 30
     },
     {
-     "id": "sliced-bbq-chicken-breast",
-     "name": "Sliced BBQ chicken breast",
-     "price": 35
+     "id": "party-poultry-selection",
+     "name": "Party poultry selection",
+     "price": 60
     },
     {
-     "id": "sliced-spicy-chicken-breast",
-     "name": "Sliced spicy chicken breast",
-     "price": 35
+     "id": "bbq-chicken-pancakes",
+     "name": "BBQ chicken pancakes",
+     "price": 30
+    },
+    {
+     "id": "sweet-chilli-chicken-mini-fillets",
+     "name": "Sweet chilli chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "sesame-crusted-chicken-strips",
+     "name": "Sesame crusted chicken strips",
+     "price": 75
+    },
+    {
+     "id": "moroccan-chicken-mini-fillets",
+     "name": "Moroccan chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "peri-peri-chicken-mini-fillets",
+     "name": "Peri peri chicken mini fillets",
+     "price": 65
+    },
+    {
+     "id": "bbq-chicken-kebabs",
+     "name": "BBQ chicken kebabs",
+     "price": 60
+    },
+    {
+     "id": "chicken-spring-rolls",
+     "name": "Chicken spring rolls",
+     "price": 40
     }
    ]
   },
   {
    "group": "Beef, lamb & seafood",
    "items": [
+    {
+     "id": "smoked-salami-sticks",
+     "name": "Smoked salami sticks",
+     "price": 70
+    },
+    {
+     "id": "beef-chutney-frikkadels",
+     "name": "Beef & chutney frikkadels",
+     "price": 85
+    },
     {
      "id": "mini-beef-sausage-rolls",
      "name": "Mini beef sausage rolls",
@@ -632,24 +642,9 @@ window.SITE = {
      "price": 30
     },
     {
-     "id": "lamb-samoosas",
-     "name": "Lamb samoosas",
-     "price": 30
-    },
-    {
-     "id": "beef-chutney-frikkadels",
-     "name": "Beef & chutney frikkadels",
+     "id": "prawn-cocktail",
+     "name": "Prawn cocktail",
      "price": 85
-    },
-    {
-     "id": "beef-mince-curry-vetkoek",
-     "name": "Beef mince curry vetkoek",
-     "price": 30
-    },
-    {
-     "id": "smoked-salami-sticks",
-     "name": "Smoked salami sticks",
-     "price": 70
     },
     {
      "id": "salami-selection",
@@ -657,14 +652,19 @@ window.SITE = {
      "price": 45
     },
     {
+     "id": "lamb-samoosas",
+     "name": "Lamb samoosas",
+     "price": 30
+    },
+    {
+     "id": "beef-mince-curry-vetkoek",
+     "name": "Beef mince curry vetkoek",
+     "price": 30
+    },
+    {
      "id": "sliced-smoked-salami",
      "name": "Sliced smoked salami",
      "price": 40
-    },
-    {
-     "id": "prawn-cocktail",
-     "name": "Prawn cocktail",
-     "price": 85
     }
    ]
   },
@@ -682,18 +682,18 @@ window.SITE = {
    "group": "Vegetarian bites",
    "items": [
     {
-     "id": "vegetable-samoosas",
-     "name": "Vegetable samoosas",
-     "price": 30
-    },
-    {
      "id": "vegetable-spring-rolls",
      "name": "Vegetable spring rolls",
      "price": 40
     },
     {
-     "id": "caprese-pizza-bites",
-     "name": "Caprese pizza bites",
+     "id": "quiche-lorraine-or-spinach-feta",
+     "name": "Quiche (Lorraine or spinach & feta)",
+     "price": 70
+    },
+    {
+     "id": "vegetable-samoosas",
+     "name": "Vegetable samoosas",
      "price": 30
     },
     {
@@ -702,9 +702,9 @@ window.SITE = {
      "price": 50
     },
     {
-     "id": "quiche-lorraine-or-spinach-feta",
-     "name": "Quiche (Lorraine or spinach & feta)",
-     "price": 70
+     "id": "caprese-pizza-bites",
+     "name": "Caprese pizza bites",
+     "price": 30
     },
     {
      "id": "falafel",
@@ -732,11 +732,6 @@ window.SITE = {
      "price": 30
     },
     {
-     "id": "three-cheese-pastry-straws",
-     "name": "Three cheese pastry straws",
-     "price": 60
-    },
-    {
      "id": "feta-herb-dip",
      "name": "Feta & herb dip",
      "price": 30
@@ -745,6 +740,11 @@ window.SITE = {
      "id": "tzatziki",
      "name": "Tzatziki",
      "price": 30
+    },
+    {
+     "id": "three-cheese-pastry-straws",
+     "name": "Three cheese pastry straws",
+     "price": 60
     },
     {
      "id": "hummus",
@@ -837,16 +837,6 @@ window.SITE = {
      "price": 45
     },
     {
-     "id": "mini-doughnuts",
-     "name": "Mini doughnuts",
-     "price": 20
-    },
-    {
-     "id": "doughnut-pops",
-     "name": "Doughnut pops",
-     "price": 15
-    },
-    {
      "id": "mini-koeksisters",
      "name": "Mini koeksisters",
      "price": 30
@@ -862,14 +852,19 @@ window.SITE = {
      "price": 25
     },
     {
+     "id": "doughnut-pops",
+     "name": "Doughnut pops",
+     "price": 15
+    },
+    {
+     "id": "mini-doughnuts",
+     "name": "Mini doughnuts",
+     "price": 20
+    },
+    {
      "id": "portuguese-custard-tarts",
      "name": "Portuguese custard tarts",
      "price": 30
-    },
-    {
-     "id": "lemon-swirl-cheesecake",
-     "name": "Lemon swirl cheesecake",
-     "price": 35
     },
     {
      "id": "mini-vanilla-dream-gift-cake",
@@ -880,6 +875,11 @@ window.SITE = {
      "id": "mini-raspberry-rose-pistachio-cake",
      "name": "Mini raspberry, rose & pistachio cake",
      "price": 45
+    },
+    {
+     "id": "lemon-swirl-cheesecake",
+     "name": "Lemon swirl cheesecake",
+     "price": 35
     },
     {
      "id": "salted-caramels",
@@ -902,6 +902,16 @@ window.SITE = {
      "price": 40
     },
     {
+     "id": "seedless-black-grapes",
+     "name": "Seedless black grapes",
+     "price": 20
+    },
+    {
+     "id": "picnic-fruit-platter",
+     "name": "Picnic fruit platter",
+     "price": 45
+    },
+    {
      "id": "raspberries",
      "name": "Raspberries",
      "price": 40
@@ -912,24 +922,14 @@ window.SITE = {
      "price": 30
     },
     {
-     "id": "cherries",
-     "name": "Cherries",
-     "price": 40
-    },
-    {
-     "id": "seedless-black-grapes",
-     "name": "Seedless black grapes",
-     "price": 20
-    },
-    {
      "id": "seedless-red-grapes",
      "name": "Seedless red grapes",
      "price": 25
     },
     {
-     "id": "picnic-fruit-platter",
-     "name": "Picnic fruit platter",
-     "price": 45
+     "id": "cherries",
+     "name": "Cherries",
+     "price": 40
     }
    ]
   },
@@ -937,13 +937,13 @@ window.SITE = {
    "group": "Drinks",
    "items": [
     {
-     "id": "sparkling-grape-juice-non-alcoholic",
+     "id": "sparkling-grape-juice-non-alcoholic-750ml",
      "name": "Sparkling grape juice (non-alcoholic, 750ml)",
      "price": 115,
      "perBottle": 2
     },
     {
-     "id": "sparkling-flavoured-water",
+     "id": "sparkling-flavoured-water-1-5l",
      "name": "Sparkling flavoured water (1.5L)",
      "price": 30,
      "perBottle": 2
