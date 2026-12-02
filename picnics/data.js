@@ -525,35 +525,39 @@ window.SITE = {
    "id": "chicken",
    "name": "The Chicken Box",
    "kind": "box",
-   "blurb": "Sticky chicken wings, samoosas, mini pies and more",
+   "blurb": "Wings, kebabs, fillets, samoosas, spring rolls and mini pies",
    "sizes": {
     "S": {
-     "price": 550,
+     "price": 430,
      "items": [
-      "Smoky BBQ chicken wings (500g)",
-      "Chicken samoosas (16 pieces)",
-      "Mini chicken pies (8 pieces)"
+      "Smoky BBQ chicken wings (240g)",
+      "BBQ chicken mini kebabs (80g)",
+      "BBQ chicken mini fillets (80g)",
+      "Chicken samoosas (6 pieces)",
+      "Mini chicken pies (2 pieces)",
+      "Chicken spring rolls (4 pieces)"
      ]
     },
     "M": {
-     "price": 1150,
+     "price": 850,
      "items": [
-      "Smoky BBQ chicken wings (1kg)",
-      "BBQ chicken mini kebabs (300g)",
-      "BBQ chicken mini fillets (250g)",
-      "Chicken samoosas (16 pieces)",
-      "Mini chicken pies (8 pieces)"
+      "Smoky BBQ chicken wings (480g)",
+      "BBQ chicken mini kebabs (160g)",
+      "BBQ chicken mini fillets (160g)",
+      "Chicken samoosas (12 pieces)",
+      "Mini chicken pies (4 pieces)",
+      "Chicken spring rolls (8 pieces)"
      ]
     },
     "L": {
-     "price": 1710,
+     "price": 1270,
      "items": [
-      "Smoky BBQ chicken wings (1.5kg)",
-      "BBQ chicken mini kebabs (300g)",
-      "BBQ chicken mini fillets (250g)",
-      "Peri-peri chicken mini fillets (250g)",
-      "Chicken samoosas (32 pieces)",
-      "Mini chicken pies (8 pieces)"
+      "Smoky BBQ chicken wings (720g)",
+      "BBQ chicken mini kebabs (240g)",
+      "BBQ chicken mini fillets (240g)",
+      "Chicken samoosas (18 pieces)",
+      "Mini chicken pies (6 pieces)",
+      "Chicken spring rolls (12 pieces)"
      ]
     }
    }
@@ -562,35 +566,39 @@ window.SITE = {
    "id": "beef",
    "name": "The Beef Box",
    "kind": "box",
-   "blurb": "BBQ beef sliders, samoosas, mini sausage rolls and more",
+   "blurb": "Sliders, samoosas, sausage rolls, frikkadels, vetkoek and salami",
    "sizes": {
     "S": {
-     "price": 570,
+     "price": 390,
      "items": [
-      "BBQ beef sliders (8 pieces)",
-      "Beef samoosas (16 pieces)",
-      "Mini beef sausage rolls (24 pieces)"
+      "BBQ beef sliders (2 pieces)",
+      "Beef samoosas (6 pieces)",
+      "Mini beef sausage rolls (6 pieces)",
+      "Beef & chutney frikkadels (100g)",
+      "Beef curry vetkoek (4 pieces)",
+      "Smoked salami sticks (40g)"
      ]
     },
     "M": {
-     "price": 1000,
+     "price": 780,
      "items": [
-      "BBQ beef sliders (8 pieces)",
-      "Beef samoosas (16 pieces)",
-      "Mini beef sausage rolls (24 pieces)",
-      "Beef & chutney frikkadels (250g)",
-      "Beef curry vetkoek (15 pieces)"
+      "BBQ beef sliders (4 pieces)",
+      "Beef samoosas (12 pieces)",
+      "Mini beef sausage rolls (12 pieces)",
+      "Beef & chutney frikkadels (200g)",
+      "Beef curry vetkoek (8 pieces)",
+      "Smoked salami sticks (80g)"
      ]
     },
     "L": {
-     "price": 1550,
+     "price": 1160,
      "items": [
-      "BBQ beef sliders (16 pieces)",
-      "Beef samoosas (32 pieces)",
-      "Mini beef sausage rolls (24 pieces)",
-      "Beef & chutney frikkadels (250g)",
-      "Beef curry vetkoek (15 pieces)",
-      "Smoked salami sticks (150g)"
+      "BBQ beef sliders (6 pieces)",
+      "Beef samoosas (18 pieces)",
+      "Mini beef sausage rolls (18 pieces)",
+      "Beef & chutney frikkadels (300g)",
+      "Beef curry vetkoek (12 pieces)",
+      "Smoked salami sticks (120g)"
      ]
     }
    }
@@ -602,35 +610,41 @@ window.SITE = {
    "blurb": "Vegetarian: samoosas, pizza bites, mini quiches and more",
    "sizes": {
     "S": {
-     "price": 530,
+     "price": 460,
      "items": [
-      "Vegetable samoosas (16 pieces)",
-      "Caprese pizza bites (10 pieces)",
-      "Mini spinach & feta quiches (6 pieces)"
+      "Vegetable samoosas (6 pieces)",
+      "Vegetable spring rolls (4 pieces)",
+      "Caprese pizza bites (4 pieces)",
+      "Mini spinach & feta quiches (2 pieces)",
+      "Caramelised onion & goat's cheese tartlets (2 pieces)",
+      "Falafel (40g)",
+      "Hummus (80g)",
+      "Mini pita breads (4 pieces)"
      ]
     },
     "M": {
-     "price": 1110,
+     "price": 920,
      "items": [
-      "Vegetable samoosas (16 pieces)",
-      "Vegetable spring rolls (12 pieces)",
-      "Caprese pizza bites (10 pieces)",
-      "Mini spinach & feta quiches (6 pieces)",
-      "Caramelised onion & goat's cheese tartlets (6 pieces)",
-      "Hummus (180g)",
-      "Mini pita breads (12 pieces)"
+      "Vegetable samoosas (12 pieces)",
+      "Vegetable spring rolls (8 pieces)",
+      "Caprese pizza bites (8 pieces)",
+      "Mini spinach & feta quiches (4 pieces)",
+      "Caramelised onion & goat's cheese tartlets (4 pieces)",
+      "Falafel (80g)",
+      "Hummus (160g)",
+      "Mini pita breads (8 pieces)"
      ]
     },
     "L": {
-     "price": 1730,
+     "price": 1370,
      "items": [
-      "Vegetable samoosas (32 pieces)",
+      "Vegetable samoosas (18 pieces)",
       "Vegetable spring rolls (12 pieces)",
-      "Caprese pizza bites (20 pieces)",
-      "Mini spinach & feta quiches (12 pieces)",
+      "Caprese pizza bites (12 pieces)",
+      "Mini spinach & feta quiches (6 pieces)",
       "Caramelised onion & goat's cheese tartlets (6 pieces)",
-      "Falafel (150g)",
-      "Hummus (180g)",
+      "Falafel (120g)",
+      "Hummus (240g)",
       "Mini pita breads (12 pieces)"
      ]
     }
@@ -643,32 +657,42 @@ window.SITE = {
    "blurb": "A bit of everything: chicken, beef and vegetarian bites",
    "sizes": {
     "S": {
-     "price": 600,
+     "price": 460,
      "items": [
-      "Smoky BBQ chicken wings (500g)",
-      "Beef samoosas (16 pieces)",
-      "Vegetable spring rolls (12 pieces)"
+      "Smoky BBQ chicken wings (200g)",
+      "BBQ chicken mini fillets (80g)",
+      "Chicken samoosas (4 pieces)",
+      "Beef samoosas (4 pieces)",
+      "Mini beef sausage rolls (4 pieces)",
+      "Vegetable spring rolls (4 pieces)",
+      "Caprese pizza bites (2 pieces)",
+      "Mini spinach & feta quiches (2 pieces)"
      ]
     },
     "M": {
-     "price": 1120,
+     "price": 910,
      "items": [
-      "Smoky BBQ chicken wings (500g)",
-      "BBQ chicken mini fillets (250g)",
-      "Mini beef sausage rolls (24 pieces)",
-      "Beef samoosas (16 pieces)",
-      "Vegetable spring rolls (12 pieces)",
-      "Caprese pizza bites (10 pieces)"
+      "Smoky BBQ chicken wings (400g)",
+      "BBQ chicken mini fillets (160g)",
+      "Chicken samoosas (8 pieces)",
+      "Beef samoosas (8 pieces)",
+      "Mini beef sausage rolls (8 pieces)",
+      "Vegetable spring rolls (8 pieces)",
+      "Caprese pizza bites (4 pieces)",
+      "Mini spinach & feta quiches (4 pieces)"
      ]
     },
     "L": {
-     "price": 1590,
+     "price": 1360,
      "items": [
-      "Smoky BBQ chicken wings (1kg)",
-      "BBQ chicken mini kebabs (300g)",
-      "Mixed party snacks (50 pieces)",
-      "Beef samoosas (16 pieces)",
-      "Chicken samoosas (16 pieces)"
+      "Smoky BBQ chicken wings (600g)",
+      "BBQ chicken mini fillets (240g)",
+      "Chicken samoosas (12 pieces)",
+      "Beef samoosas (12 pieces)",
+      "Mini beef sausage rolls (12 pieces)",
+      "Vegetable spring rolls (12 pieces)",
+      "Caprese pizza bites (6 pieces)",
+      "Mini spinach & feta quiches (6 pieces)"
      ]
     }
    }
@@ -677,35 +701,42 @@ window.SITE = {
    "id": "sweet",
    "name": "The Sweet Box",
    "kind": "box",
-   "blurb": "Mini cupcakes, brownies, custard tarts and more",
+   "blurb": "Cupcakes, brownies, koeksisters, custard tarts and more",
    "sizes": {
     "S": {
-     "price": 410,
+     "price": 420,
      "items": [
-      "Mini cupcakes (9 pieces)",
-      "Chocolate brownie slices (5 pieces)",
-      "Portuguese custard tarts (2 pieces)"
+      "Mini cupcakes (4 pieces)",
+      "Chocolate brownie slices (2 pieces)",
+      "Mini koeksisters (4 pieces)",
+      "Chocolate & caramel mini teacakes (2 pieces)",
+      "Vanilla doughnut pops (4 pieces)",
+      "Portuguese custard tarts (2 pieces)",
+      "Chocolate-coated Turkish delight (40g)"
      ]
     },
     "M": {
-     "price": 750,
+     "price": 830,
      "items": [
-      "Mini cupcakes (9 pieces)",
-      "Chocolate brownie slices (5 pieces)",
-      "Mini koeksisters (12 pieces)",
+      "Mini cupcakes (8 pieces)",
+      "Chocolate brownie slices (4 pieces)",
+      "Mini koeksisters (8 pieces)",
       "Chocolate & caramel mini teacakes (4 pieces)",
-      "Vanilla doughnut pops (10 pieces)"
+      "Vanilla doughnut pops (8 pieces)",
+      "Portuguese custard tarts (4 pieces)",
+      "Chocolate-coated Turkish delight (80g)"
      ]
     },
     "L": {
-     "price": 1250,
+     "price": 1240,
      "items": [
-      "Assorted mini sweet treats (24 pieces)",
-      "Mini cupcakes (9 pieces)",
-      "Chocolate brownie slices (5 pieces)",
+      "Mini cupcakes (12 pieces)",
+      "Chocolate brownie slices (6 pieces)",
       "Mini koeksisters (12 pieces)",
-      "Chocolate-coated Turkish delight (200g)",
-      "Portuguese custard tarts (6 pieces)"
+      "Chocolate & caramel mini teacakes (6 pieces)",
+      "Vanilla doughnut pops (12 pieces)",
+      "Portuguese custard tarts (6 pieces)",
+      "Chocolate-coated Turkish delight (120g)"
      ]
     }
    }
@@ -714,41 +745,42 @@ window.SITE = {
    "id": "sweetsavoury",
    "name": "The Sweet & Savoury Box",
    "kind": "box",
-   "blurb": "Chicken wings and samoosas, with cupcakes and brownies",
+   "blurb": "Wings, samoosas and spring rolls, with cupcakes, brownies and koeksisters",
    "sizes": {
     "S": {
-     "price": 670,
+     "price": 450,
      "items": [
-      "Smoky BBQ chicken wings (500g)",
-      "Chicken samoosas (16 pieces)",
-      "Mini cupcakes (9 pieces)",
-      "Chocolate brownie slices (5 pieces)"
+      "Smoky BBQ chicken wings (200g)",
+      "Chicken samoosas (4 pieces)",
+      "Beef samoosas (4 pieces)",
+      "Vegetable spring rolls (4 pieces)",
+      "Mini cupcakes (4 pieces)",
+      "Chocolate brownie slices (2 pieces)",
+      "Mini koeksisters (4 pieces)"
      ]
     },
     "M": {
-     "price": 1150,
+     "price": 890,
      "items": [
-      "Smoky BBQ chicken wings (500g)",
-      "BBQ chicken mini fillets (250g)",
-      "Beef samoosas (16 pieces)",
-      "Vegetable samoosas (16 pieces)",
-      "Mini cupcakes (9 pieces)",
-      "Chocolate brownie slices (5 pieces)",
-      "Mini koeksisters (12 pieces)"
+      "Smoky BBQ chicken wings (400g)",
+      "Chicken samoosas (8 pieces)",
+      "Beef samoosas (8 pieces)",
+      "Vegetable spring rolls (8 pieces)",
+      "Mini cupcakes (8 pieces)",
+      "Chocolate brownie slices (4 pieces)",
+      "Mini koeksisters (8 pieces)"
      ]
     },
     "L": {
-     "price": 1710,
+     "price": 1340,
      "items": [
-      "Smoky BBQ chicken wings (1kg)",
-      "BBQ chicken mini kebabs (300g)",
-      "Beef samoosas (16 pieces)",
-      "Vegetable samoosas (16 pieces)",
-      "Mini beef sausage rolls (24 pieces)",
-      "Mini cupcakes (9 pieces)",
-      "Chocolate brownie slices (5 pieces)",
-      "Mini koeksisters (12 pieces)",
-      "Vanilla doughnut pops (10 pieces)"
+      "Smoky BBQ chicken wings (600g)",
+      "Chicken samoosas (12 pieces)",
+      "Beef samoosas (12 pieces)",
+      "Vegetable spring rolls (12 pieces)",
+      "Mini cupcakes (12 pieces)",
+      "Chocolate brownie slices (6 pieces)",
+      "Mini koeksisters (12 pieces)"
      ]
     }
    }
@@ -757,41 +789,45 @@ window.SITE = {
    "id": "breakfast",
    "name": "The Breakfast Box",
    "kind": "box",
-   "blurb": "Croissants, scones, muffins, jam and fresh fruit",
+   "blurb": "Croissants, scones, muffins, Danish pastries, jam and fresh fruit",
    "sizes": {
     "S": {
-     "price": 500,
+     "price": 400,
      "items": [
-      "Butter croissants (4 pieces)",
-      "Butter scones (4 pieces)",
-      "Muffins (4 pieces)",
+      "Butter croissants (2 pieces)",
+      "Mini croissants (4 pieces)",
+      "Butter scones (2 pieces)",
       "Strawberry jam (1 mini jar)",
-      "Strawberries (250g)"
+      "Muffins (2 pieces)",
+      "Mini Danish pastries (2 pieces)",
+      "Strawberries (120g)",
+      "Red seedless grapes (120g)"
      ]
     },
     "M": {
-     "price": 810,
+     "price": 790,
      "items": [
       "Butter croissants (4 pieces)",
-      "Mini croissants (10 pieces)",
+      "Mini croissants (8 pieces)",
       "Butter scones (4 pieces)",
-      "Muffins (4 pieces)",
       "Strawberry jam (2 mini jars)",
-      "Fresh fruit platter"
+      "Muffins (4 pieces)",
+      "Mini Danish pastries (4 pieces)",
+      "Strawberries (240g)",
+      "Red seedless grapes (240g)"
      ]
     },
     "L": {
-     "price": 1380,
+     "price": 1190,
      "items": [
-      "Butter croissants (8 pieces)",
-      "Mini croissants (10 pieces)",
-      "Butter scones (8 pieces)",
-      "Muffins (4 pieces)",
-      "Mini Danish pastries (5 pieces)",
+      "Butter croissants (6 pieces)",
+      "Mini croissants (12 pieces)",
+      "Butter scones (6 pieces)",
       "Strawberry jam (3 mini jars)",
-      "Fresh fruit platter",
-      "Strawberries (250g)",
-      "Red seedless grapes (500g)"
+      "Muffins (6 pieces)",
+      "Mini Danish pastries (6 pieces)",
+      "Strawberries (360g)",
+      "Red seedless grapes (360g)"
      ]
     }
    }
@@ -800,30 +836,39 @@ window.SITE = {
    "id": "fruit",
    "name": "Fresh Fruit Platter",
    "kind": "platter",
-   "blurb": "Strawberries, grapes and seasonal fruit",
+   "blurb": "Strawberries, grapes, blueberries, raspberries and cherries",
    "sizes": {
     "S": {
-     "price": 170,
+     "price": 140,
      "items": [
-      "Strawberries (250g)",
-      "Red seedless grapes (500g)"
+      "Strawberries (100g)",
+      "Red seedless grapes (120g)",
+      "Black seedless grapes (100g)",
+      "Blueberries (60g)",
+      "Raspberries (50g)",
+      "Cherries (80g)"
      ]
     },
     "M": {
-     "price": 340,
+     "price": 280,
      "items": [
-      "Fresh fruit platter",
-      "Strawberries (250g)",
-      "Red seedless grapes (500g)"
+      "Strawberries (200g)",
+      "Red seedless grapes (240g)",
+      "Black seedless grapes (200g)",
+      "Blueberries (120g)",
+      "Raspberries (100g)",
+      "Cherries (160g)"
      ]
     },
     "L": {
-     "price": 560,
+     "price": 420,
      "items": [
-      "Fresh fruit platter",
-      "Strawberries (500g)",
-      "Red seedless grapes (500g)",
-      "Blueberries (450g)"
+      "Strawberries (300g)",
+      "Red seedless grapes (360g)",
+      "Black seedless grapes (300g)",
+      "Blueberries (180g)",
+      "Raspberries (150g)",
+      "Cherries (240g)"
      ]
     }
    }
@@ -835,36 +880,39 @@ window.SITE = {
    "blurb": "Cheeses, cured meats, crackers, grapes and dips",
    "sizes": {
     "S": {
-     "price": 430,
+     "price": 290,
      "items": [
-      "Cured meats with Gouda (230g)",
-      "Water biscuits (125g)",
-      "Black seedless grapes (500g)",
-      "Feta & herb dip (160g)"
+      "Assorted cheeses (140g)",
+      "Cured meats with Gouda (80g)",
+      "Salted crackers (80g)",
+      "Water biscuits (40g)",
+      "Black seedless grapes (160g)",
+      "Feta & herb dip (60g)",
+      "Three-cheese pastry straws (40g)"
      ]
     },
     "M": {
-     "price": 650,
+     "price": 580,
      "items": [
-      "Assorted cheeses (415g)",
-      "Salted crackers (250g)",
-      "Water biscuits (125g)",
-      "Black seedless grapes (500g)",
-      "Feta & herb dip (160g)",
-      "Three-cheese pastry straws (125g)"
+      "Assorted cheeses (280g)",
+      "Cured meats with Gouda (160g)",
+      "Salted crackers (160g)",
+      "Water biscuits (80g)",
+      "Black seedless grapes (320g)",
+      "Feta & herb dip (120g)",
+      "Three-cheese pastry straws (80g)"
      ]
     },
     "L": {
-     "price": 1070,
+     "price": 860,
      "items": [
-      "Assorted cheeses (415g)",
-      "Cured meats with white cheddar (270g)",
-      "Salted crackers (500g)",
-      "Water biscuits (125g)",
-      "Black seedless grapes (500g)",
-      "Red seedless grapes (500g)",
-      "Feta & herb dip (160g)",
-      "Tzatziki (150g)"
+      "Assorted cheeses (420g)",
+      "Cured meats with Gouda (240g)",
+      "Salted crackers (240g)",
+      "Water biscuits (120g)",
+      "Black seedless grapes (480g)",
+      "Feta & herb dip (180g)",
+      "Three-cheese pastry straws (120g)"
      ]
     }
    }
@@ -873,29 +921,39 @@ window.SITE = {
    "id": "biltong",
    "name": "Biltong Platter",
    "kind": "platter",
-   "blurb": "Sliced biltong, droëwors and snapsticks",
+   "blurb": "Biltong, droëwors and snapsticks, with cheese, crackers and grapes",
    "sizes": {
     "S": {
-     "price": 350,
+     "price": 290,
      "items": [
-      "Sliced beef biltong (150g)",
-      "Beef droëwors (150g)"
+      "Sliced beef biltong (60g)",
+      "Beef droëwors (60g)",
+      "Beef biltong snapsticks (40g)",
+      "Assorted cheeses (80g)",
+      "Salted crackers (60g)",
+      "Black seedless grapes (120g)"
      ]
     },
     "M": {
-     "price": 580,
+     "price": 570,
      "items": [
-      "Sliced beef biltong (150g)",
-      "Beef droëwors (150g)",
-      "Beef biltong snapsticks (150g)"
+      "Sliced beef biltong (120g)",
+      "Beef droëwors (120g)",
+      "Beef biltong snapsticks (80g)",
+      "Assorted cheeses (160g)",
+      "Salted crackers (120g)",
+      "Black seedless grapes (240g)"
      ]
     },
     "L": {
-     "price": 920,
+     "price": 850,
      "items": [
-      "Sliced beef biltong (400g)",
-      "Beef droëwors nibbles (400g)",
-      "Beef biltong snapsticks (150g)"
+      "Sliced beef biltong (180g)",
+      "Beef droëwors (180g)",
+      "Beef biltong snapsticks (120g)",
+      "Assorted cheeses (240g)",
+      "Salted crackers (180g)",
+      "Black seedless grapes (360g)"
      ]
     }
    }

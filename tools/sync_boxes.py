@@ -4,16 +4,16 @@ Usage: python3 tools/sync_boxes.py BOXES_JSON
 BOXES_JSON: a list of [box, size, what's in it, suggested price] rows, as read from the sheet."""
 import json, re, sys, pathlib
 META = {
- "Chicken box": ("chicken", "The Chicken Box", "box", "Sticky chicken wings, samoosas, mini pies and more"),
- "Beef box": ("beef", "The Beef Box", "box", "BBQ beef sliders, samoosas, mini sausage rolls and more"),
+ "Chicken box": ("chicken", "The Chicken Box", "box", "Wings, kebabs, fillets, samoosas, spring rolls and mini pies"),
+ "Beef box": ("beef", "The Beef Box", "box", "Sliders, samoosas, sausage rolls, frikkadels, vetkoek and salami"),
  "Vegetarian box": ("veg", "The Garden Box", "box", "Vegetarian: samoosas, pizza bites, mini quiches and more"),
  "Mixed savoury box (chicken, beef & veg)": ("mixed", "The Mixed Box", "box", "A bit of everything: chicken, beef and vegetarian bites"),
- "Sweet box": ("sweet", "The Sweet Box", "box", "Mini cupcakes, brownies, custard tarts and more"),
- "Sweet & savoury box": ("sweetsavoury", "The Sweet & Savoury Box", "box", "Chicken wings and samoosas, with cupcakes and brownies"),
- "Breakfast box": ("breakfast", "The Breakfast Box", "box", "Croissants, scones, muffins, jam and fresh fruit"),
- "Fruit platter": ("fruit", "Fresh Fruit Platter", "platter", "Strawberries, grapes and seasonal fruit"),
+ "Sweet box": ("sweet", "The Sweet Box", "box", "Cupcakes, brownies, koeksisters, custard tarts and more"),
+ "Sweet & savoury box": ("sweetsavoury", "The Sweet & Savoury Box", "box", "Wings, samoosas and spring rolls, with cupcakes, brownies and koeksisters"),
+ "Breakfast box": ("breakfast", "The Breakfast Box", "box", "Croissants, scones, muffins, Danish pastries, jam and fresh fruit"),
+ "Fruit platter": ("fruit", "Fresh Fruit Platter", "platter", "Strawberries, grapes, blueberries, raspberries and cherries"),
  "Cheese platter": ("cheese", "Cheese Platter", "platter", "Cheeses, cured meats, crackers, grapes and dips"),
- "Biltong platter": ("biltong", "Biltong Platter", "platter", "Sliced biltong, droëwors and snapsticks"),
+ "Biltong platter": ("biltong", "Biltong Platter", "platter", "Biltong, droëwors and snapsticks, with cheese, crackers and grapes"),
 }
 SIZE = {"Small": "S", "Medium": "M", "Large": "L"}
 rows = json.load(open(sys.argv[1]))
